@@ -73,3 +73,12 @@ button.link.danger-link { color: var(--stamp); }
   .sheet-grab { display: none; }
   .sheet-top { padding-top: 16px; }
 }
+
+/* One quiet line per subscription. Everything else is a tap away. */
+.sub-list { list-style: none; margin: 0; padding: 4px 0; }
+.sub-list li + li { border-top: 1px solid var(--glass-line); }
+.sub-row, :root[data-theme] .sub-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 8px 14px; text-align: left; border: 0; background: transparent; box-shadow: none; backdrop-filter: none; border-radius: 0; }
+.sub-text { display: grid; gap: 1px; flex: 1; min-width: 0; }
+.sub-text > b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.sub-when { display: grid; justify-items: end; gap: 2px; flex: none; }
+.sub-row.status-paused, .sub-row.status-cancelled { opacity: 0.65; }

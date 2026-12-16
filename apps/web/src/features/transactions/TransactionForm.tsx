@@ -177,7 +177,7 @@ export function TransactionForm({
           if (el.closest("button, input, select") && !el.closest(".entry-amount, .entry-type")) setKeys(false);
         }}
       >
-        {txn?.sourceType && <p className="muted small"><SourceBadge type={txn.sourceType} /> Recorded from your {SOURCE_LABELS[txn.sourceType].toLowerCase()}. Changes here update it too.</p>}
+        {txn?.sourceType && <p className="muted small"><SourceBadge type={txn.sourceType} labelled /> Recorded from your {SOURCE_LABELS[txn.sourceType].toLowerCase()}. Changes here update it too.</p>}
         <div className="seg entry-type" role="radiogroup" aria-label="Type">
           <label><input type="radio" name="type" checked={type === "DEBIT"} onChange={() => setType("DEBIT")} />Money out</label>
           <label><input type="radio" name="type" checked={type === "CREDIT"} onChange={() => setType("CREDIT")} />Money in</label>

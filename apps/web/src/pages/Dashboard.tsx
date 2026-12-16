@@ -1,6 +1,6 @@
 import { WeekTrend } from "../features/analytics/WeekTrend";
 import { Link } from "react-router-dom";
-import { AlertTriangle, ArrowRight, FileUp, PiggyBank, Repeat, Upload, ChartPie } from "lucide-react";
+import { AlertTriangle, ArrowRight, FileUp, HandCoins, PiggyBank, Repeat, Upload, ChartPie } from "lucide-react";
 import { formatINR, type Account, type BudgetRow, type AnalyticsSummary, type Category, type InsightReport, type InvestmentSummary, type LoanOverview, type NetWorthSummary, type OverallBudget, type SubscriptionOverview, type Transaction } from "@fin/shared";
 import { useApi } from "../lib/api";
 import { useCachedApi } from "../lib/useCachedApi";
@@ -33,7 +33,7 @@ export function Dashboard() {
   const overall = useApi<OverallBudget>("/overall-budget");
   const loans = useApi<LoanOverview>(`/loans?today=${today}`);
   const review = useApi<Transaction[]>("/transactions?needsReview=true");
-  const recent = useApi<{ items: Transaction[] }>("/transactions?cursor=0&limit=5");
+  const recent = useApi<{ items: Transaction[] }>("/transactions?cursor=0&limit=4");
   const worth = useApi<NetWorthSummary>("/net-worth");
   const holdings = useApi<{ summary: InvestmentSummary }>("/holdings");
 
@@ -58,7 +58,6 @@ export function Dashboard() {
   const segments = s ? donutParts(s.byCategory, s.colorOrder) : [];
 
   const stale = (accounts.data ?? []).filter((a) => (daysSince(a.lastTransactionDate) ?? 0) > 35);
-  const upcoming = (subs.data?.items ?? []).filter((s) => s.status === "ACTIVE").slice(0, 4);
   const pct = plan ? Math.round((spent / plan) * 100) : null;
   const emis = (loans.data?.items ?? []).filter((l) => l.nextDate);
   // A loan payment can also be spotted as a "subscription" in your statements; count it once.
@@ -69,7 +68,12 @@ export function Dashboard() {
   ];
   // Wait for everything that goes into the figure, so it doesn't appear and then change.
   const safeReady = Boolean(s && subs.data && loans.data && overall.data && budgets.data);
-  const nextEmis = [...emis].sort((a, b) => a.nextDate!.localeCompare(b.nextDate!)).slice(0, 4);
+  const coming = [
+    ...(subs.data?.items ?? []).filter((i) => i.status === "ACTIVE" && !isEmi(i.amountPaise)).map((i) => ({ key: `s-${i.id ?? i.name}`, name: i.name, date: i.nextDate, amountPaise: i.amountPaise, emi: false })),
+    ...emis.map((l) => ({ key: `l-${l.id}`, name: l.name, date: l.nextDate!, amountPaise: l.nextPaymentPaise, emi: true })),
+  ].sort((a, b) => a.date.localeCompare(b.date)).slice(0, 4);
+  // The three budgets under most pressure; the rest are on the Budgets page.
+  const pressure = [...(budgets.data ?? [])].sort((a, b) => b.spentPaise / (b.limitPaise || 1) - a.spentPaise / (a.limitPaise || 1)).slice(0, 3);
   const catById = (id: string) => categories.data?.find((c) => c.id === id);
 
   return (
@@ -114,29 +118,20 @@ export function Dashboard() {
         <Link to="/subscriptions"><i><Repeat size={22} aria-hidden /></i>Bills</Link>
       </nav>
 
-      <WeekTrend today={today} categories={categories.data ?? []} />
+      {(review.data?.length ?? 0) > 0 && (
+        <div className="banner warn" role="status">
+          <span><b>{review.data!.length}</b> {review.data!.length === 1 ? "transaction needs" : "transactions need"} a category. </span>
+          <Link to="/transactions?needsReview=true">Review them <ArrowRight size={13} style={{ verticalAlign: "-2px", marginLeft: 4 }} /></Link>
+        </div>
+      )}
 
-      <section className="sheet">
-        <div className="sheet-head"><h2>Renewing next</h2><Link to="/subscriptions" className="small">All</Link></div>
-        {upcoming.length ? (
-          upcoming.map((s) => (
-            <div key={s.id ?? s.name} className="between list-row">
-              <span>{s.name}<br /><span className="muted small">{formatDate(s.nextDate)}</span></span>
-              <strong>{formatINR(s.amountPaise)}</strong>
-            </div>
-          ))
-        ) : (
-          <p className="muted">Nothing recurring found yet. Import two or more months of statements to see renewals.</p>
-        )}
-      </section>
-
-      {nextEmis.length > 0 && (
-        <section className="sheet">
-          <div className="sheet-head"><h2>Upcoming EMIs</h2><Link to="/loans" className="small">All</Link></div>
-          {nextEmis.map((l) => (
-            <div key={l.id} className="between list-row">
-              <span>{l.name}<br /><span className="muted small">{formatDate(l.nextDate!)}</span></span>
-              <strong>{formatINR(l.nextPaymentPaise)}</strong>
+      {coming.length > 0 && (
+        <section className="sheet" aria-label="Coming up">
+          <div className="sheet-head"><h2>Coming up</h2><Link to="/subscriptions" className="small">Bills</Link></div>
+          {coming.map((c) => (
+            <div key={c.key} className="between list-row">
+              <span className="coming-name">{c.emi ? <HandCoins size={15} aria-label="Loan payment" /> : <Repeat size={15} aria-label="Renewal" />}<span>{c.name}<br /><span className="muted small">{formatDate(c.date)}</span></span></span>
+              <strong>{formatINR(c.amountPaise)}</strong>
             </div>
           ))}
         </section>
@@ -158,7 +153,7 @@ export function Dashboard() {
         <section className="sheet" aria-label="Where it went">
           <div className="sheet-head"><h2>Where it went</h2><Link to="/analytics" className="small">Charts</Link></div>
           <ul className="spend-list">
-            {segments.slice(0, 4).map((p) => (
+            {segments.slice(0, 3).map((p) => (
               <li key={p.key}>
                 <span className="between"><span>{p.name}</span><b>{formatINR(p.amountPaise)}</b></span>
                 <span className="spend-bar" aria-hidden><i style={{ width: `${(p.amountPaise / spent) * 100}%`, background: p.color }} /></span>
@@ -168,17 +163,12 @@ export function Dashboard() {
         </section>
       )}
 
-      {(review.data?.length ?? 0) > 0 && (
-        <div className="banner warn" role="status">
-          <span><b>{review.data!.length}</b> {review.data!.length === 1 ? "transaction needs" : "transactions need"} a category. </span>
-          <Link to="/transactions?needsReview=true">Review them <ArrowRight size={13} style={{ verticalAlign: "-2px", marginLeft: 4 }} /></Link>
-        </div>
-      )}
+      <WeekTrend today={today} categories={categories.data ?? []} />
 
       {report.data && report.data.insights.length > 0 && (
         <section className="sheet" aria-label="Insights">
           <div className="sheet-head"><h2>Worth a look</h2><Link to="/analytics" className="small">All insights and charts</Link></div>
-          <InsightList insights={report.data.insights.slice(0, 3)} />
+          <InsightList insights={report.data.insights.slice(0, 2)} />
         </section>
       )}
 
@@ -208,9 +198,9 @@ export function Dashboard() {
       )}
 
       <section className="sheet">
-        <div className="sheet-head"><h2>Budgets</h2><Link to="/budgets" className="small">Edit</Link></div>
-        {budgets.data?.length ? (
-          budgets.data.map((b) => {
+        <div className="sheet-head"><h2>Budgets</h2><Link to="/budgets" className="small">{(budgets.data?.length ?? 0) > 3 ? "All" : "Edit"}</Link></div>
+        {pressure.length ? (
+          pressure.map((b) => {
             const c = catById(b.categoryId);
             const over = b.spentPaise > b.limitPaise;
             const p = b.limitPaise ? Math.min(100, (b.spentPaise / b.limitPaise) * 100) : 0;

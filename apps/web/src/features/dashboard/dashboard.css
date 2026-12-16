@@ -4,3 +4,6 @@
 .safe p { margin: 4px 0 0; }
 .safe-figure { font-size: 2rem; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .safe p.safe-figure { margin-top: 8px; }
+
+.coming-name { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.coming-name > svg { flex: none; color: var(--ink-2); }
