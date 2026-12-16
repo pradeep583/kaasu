@@ -2,14 +2,9 @@ import { useState, type FormEvent } from "react";
 import { passwordChangeSchema } from "@fin/shared";
 import { api, useApi } from "../../lib/api";
 import { PasswordInput } from "../../components/PasswordInput";
-import { isNativeApp } from "../../lib/native";
-import { otpVerifySchema } from "@fin/shared";
 
 export function PasswordSettings() {
-  const me = useApi<{ hasRecoveryCode?: boolean; emailVerified?: boolean }>("/auth/me");
-  const [mailState, setMailState] = useState<"idle" | "sent">("idle");
-  const [mailCode, setMailCode] = useState("");
-  const [mailMsg, setMailMsg] = useState<string | null>(null);
+  const me = useApi<{ hasRecoveryCode?: boolean }>("/auth/me");
   const [current, setCurrent] = useState("");
   const [next, setNext] = useState("");
   const [again, setAgain] = useState("");
@@ -32,29 +27,6 @@ export function PasswordSettings() {
       setChanged({ ok: true, text: "Password changed." });
     } catch (err) {
       setChanged({ ok: false, text: (err as Error).message });
-    }
-  }
-
-  async function sendMailCode() {
-    setMailMsg(null);
-    try {
-      await api("/auth/otp/send-verify", { method: "POST", body: {} });
-      setMailState("sent");
-    } catch (err) {
-      setMailMsg((err as Error).message);
-    }
-  }
-  async function checkMailCode(e: FormEvent) {
-    e.preventDefault();
-    const parsed = otpVerifySchema.safeParse({ code: mailCode });
-    if (!parsed.success) return setMailMsg(parsed.error.issues[0]!.message);
-    try {
-      await api("/auth/otp/verify", { method: "POST", body: parsed.data });
-      setMailState("idle");
-      setMailCode("");
-      void me.reload();
-    } catch (err) {
-      setMailMsg((err as Error).message);
     }
   }
 
@@ -83,22 +55,6 @@ export function PasswordSettings() {
         <button>Change password</button>
       </form>
       {changed && <p className={changed.ok ? "pos" : "error"} role="status">{changed.text}</p>}
-
-      {!isNativeApp() && (
-        <>
-          <h3>Email</h3>
-          {me.data?.emailVerified ? <p className="pos" role="status">Your email is verified. You can reset your password with a code sent to it.</p> : mailState === "sent" ? (
-            <form className="row" onSubmit={checkMailCode}>
-              <input inputMode="numeric" autoComplete="one-time-code" maxLength={6} placeholder="6-digit code" aria-label="6-digit code" value={mailCode} onChange={(e) => { setMailCode(e.target.value.replace(/\D/g, "")); setMailMsg(null); }} />
-              <button className="primary">Verify</button>
-              <button type="button" onClick={() => void sendMailCode()}>Send again</button>
-            </form>
-          ) : (
-            <div className="row"><p className="muted">Confirm your email to use it for password resets.</p><button onClick={() => void sendMailCode()}>Email me a code</button></div>
-          )}
-          {mailMsg && <p className="error" role="alert">{mailMsg}</p>}
-        </>
-      )}
 
       <h3>Recovery code</h3>
       <p className="muted">

@@ -197,48 +197,4 @@ describe("in-app server", () => {
     const linked = (await all()).find((t) => t.sourceType === "SUBSCRIPTION");
     expect((await call("GET", "/backup")).subscriptions.find((x: any) => x.id === linked.sourceId)?.merchant).toBe("Gym");
   });
-
-  it("emails one-time codes safely", async () => {
-    const { outbox } = await import("../../../api/src/services/mailer");
-    outbox.length = 0;
-    await call("POST", "/auth/register", { email: "otp@example.com", password: "old-password-1" });
-    const codeOf = () => outbox.at(-1)!.text.match(/is (\d{6})/)![1]!;
-
-    // An unknown email gets the same answer and no mail.
-    expect(await call("POST", "/auth/otp/request", { email: "nobody@example.com" })).toEqual({ ok: true });
-    expect(outbox).toHaveLength(0);
-
-    await call("POST", "/auth/otp/request", { email: "OTP@example.com" });
-    expect(outbox).toHaveLength(1);
-    const first = codeOf();
-    // A newer code replaces the old one.
-    await call("POST", "/auth/otp/request", { email: "otp@example.com" });
-    const second = codeOf();
-    const wrong = second === "000000" ? "111111" : "000000";
-    const reset = (code: string) => handle("/api/auth/otp/reset", { method: "POST", body: JSON.stringify({ email: "otp@example.com", code, newPassword: "new-password-9" }) });
-    if (first !== second) expect((await reset(first)).status).toBe(400);
-    // Five wrong tries burn the code, even for the right one afterwards.
-    for (let i = 0; i < 5; i++) expect((await reset(wrong)).status).toBe(400);
-    expect((await reset(second)).status).toBe(400);
-
-    // A fresh code works once, and the new password then signs in.
-    await call("POST", "/auth/otp/request", { email: "otp@example.com" });
-    const good = codeOf();
-    expect((await reset(good)).status).toBe(200);
-    expect((await reset(good)).status).toBe(400);
-    expect((await handle("/api/auth/login", { method: "POST", body: JSON.stringify({ email: "otp@example.com", password: "new-password-9" }) })).status).toBe(200);
-
-    // Only three emails an hour per address.
-    outbox.length = 0;
-    for (let i = 0; i < 5; i++) await call("POST", "/auth/otp/request", { email: "otp@example.com" });
-    expect(outbox.length).toBeLessThanOrEqual(3);
-
-    // Verifying the signed-in account's own email.
-    outbox.length = 0;
-    await call("POST", "/auth/otp/send-verify", {});
-    expect(outbox.at(-1)!.to).toBe("otp@example.com");
-    expect((await handle("/api/auth/otp/verify", { method: "POST", body: JSON.stringify({ code: "123456" }) })).status).toBe(400);
-    await call("POST", "/auth/otp/verify", { code: codeOf() });
-    expect((await call("GET", "/auth/me")).emailVerified).toBe(true);
-  });
 });
