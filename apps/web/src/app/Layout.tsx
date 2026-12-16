@@ -15,6 +15,7 @@ import { PullToRefresh } from "../components/PullToRefresh";
 import { Tour } from "../features/tour/Tour";
 import { api, cache } from "../lib/api";
 import { localToday } from "../lib/format";
+import { RevealHost, confirmReveal } from "../features/security/RevealGuard";
 
 const NAV = [
   { to: "/", label: "Dashboard", short: "Home", icon: LayoutDashboard, end: true },
@@ -202,11 +203,14 @@ export function Layout() {
             {!isTouch && <kbd>Ctrl K</kbd>}
           </button>
           <ReminderBell key={privacy.hidden ? "h" : "s"} />
+          {user && <RevealHost userId={user.id} />}
           <button
             type="button"
             className="icon-btn"
             onClick={() => {
-              privacy.toggle();
+              // Hiding is always allowed. Showing asks for the fingerprint or PIN when an app lock is set.
+              if (!privacy.hidden || !user) return privacy.toggle();
+              void confirmReveal(user.id).then((ok) => ok && privacy.toggle());
             }}
             aria-pressed={privacy.hidden}
             aria-label={privacy.hidden ? "Show amounts" : "Hide amounts"}

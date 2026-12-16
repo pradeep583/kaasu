@@ -1,17 +1,15 @@
 import { Words } from "../../components/Reveal";
 import { useMemo, useState, useDeferredValue } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "motion/react";
-import { useReducedMotion } from "../../lib/motion";
-import { Layers, Pause, Pencil, Play, Plus, Repeat, TrendingUp, EyeOff } from "lucide-react";
+import { Layers, Plus, Repeat, TrendingUp, EyeOff } from "lucide-react";
 import {
-  CADENCE_LABELS, PAYMENT_METHOD_LABELS, formatINR, maskText, type CancelSuggestion, type SubscriptionItem, type SubscriptionOverview, type SubscriptionStatus,
+  CADENCE_LABELS, formatINR, maskText, type CancelSuggestion, type SubscriptionItem, type SubscriptionOverview, type SubscriptionStatus,
 } from "@fin/shared";
-import { api, useApi } from "../../lib/api";
+import { useApi } from "../../lib/api";
 import { localToday, formatDate } from "../../lib/format";
 import { BottomSheet } from "../../components/BottomSheet";
 import { EmptyState } from "../../components/EmptyState";
-import { dateParts, dueLabel } from "./due";
+import { dueLabel } from "./due";
 import { ServiceLogo } from "./ServiceLogo";
 import { SubscriptionForm, type Draft } from "./SubscriptionForm";
 
@@ -42,33 +40,6 @@ function Suggestions({ list }: { list: CancelSuggestion[] }) {
           );
         })}
       </ul>
-      <p className="muted small">Suggestions come from the subscriptions and statements you have added. They are hints, not advice.</p>
-    </section>
-  );
-}
-
-function Timeline({ items, onOpen }: { items: SubscriptionItem[]; onOpen: (i: SubscriptionItem) => void }) {
-  const upcoming = items.filter((i) => i.status === "ACTIVE" && i.daysUntil <= 60).slice(0, 8);
-  if (upcoming.length === 0) return null;
-  return (
-    <section className="card stack" aria-labelledby="soon-h">
-      <h2 id="soon-h">Coming up</h2>
-      <ol className="timeline">
-        {upcoming.map((i) => {
-          const { day, month } = dateParts(i.nextDate);
-          return (
-            <li key={`${i.id ?? i.name}`}>
-              <div className="tl-date" aria-hidden><b>{day}</b><span>{month}</span></div>
-              <button type="button" className="tl-card" onClick={() => onOpen(i)} aria-label={`${i.name}, ${formatINR(i.amountPaise)}, ${dueLabel(i.daysUntil).text}. Open`}>
-                <ServiceLogo name={i.name} logoKey={i.logoKey} domain={i.domain} size={34} />
-                <span className="tl-name"><b>{i.name}</b><small className="muted">{CADENCE_LABELS[i.cadence]}</small></span>
-                <span className="tl-amt">{formatINR(i.amountPaise)}</span>
-                <DueBadge days={i.daysUntil} />
-              </button>
-            </li>
-          );
-        })}
-      </ol>
     </section>
   );
 }
@@ -78,8 +49,6 @@ export function SubscriptionsPage() {
   const overview = useApi<SubscriptionOverview>(`/subscriptions/overview?today=${today}`);
   const [filter, setFilter] = useState<Filter>("ALL");
   const [draft, setDraft] = useState<Draft | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const reduce = useReducedMotion();
 
   const data = overview.data;
   const items = data?.items ?? [];
@@ -89,17 +58,6 @@ export function SubscriptionsPage() {
 
   const open = (i: SubscriptionItem) => setDraft(i.id ? i : { ...i, id: undefined });
   const saved = () => { setDraft(null); void overview.reload(); };
-
-  async function setStatus(i: SubscriptionItem, status: SubscriptionStatus) {
-    if (!i.id) return;
-    setError(null);
-    try {
-      await api(`/subscriptions/${i.id}`, { method: "PATCH", body: { status } });
-      void overview.reload();
-    } catch (e) {
-      setError((e as Error).message);
-    }
-  }
 
   return (
     <>
@@ -116,7 +74,7 @@ export function SubscriptionsPage() {
         <button className="primary" onClick={() => setDraft({})}><Plus size={16} aria-hidden /> Add subscription</button>
       </div>
 
-      {(overview.error || error) && <p className="error" role="alert">{overview.error ?? error}</p>}
+      {overview.error && <p className="error" role="alert">{overview.error}</p>}
       {overview.loading && !data && <div className="skeleton-block" aria-busy="true" aria-label="Loading subscriptions" />}
 
       {data && items.length === 0 && (
@@ -131,7 +89,6 @@ export function SubscriptionsPage() {
       {data && items.length > 0 && (
         <>
           <Suggestions list={data.suggestions} />
-          <Timeline items={items} onOpen={open} />
 
           <div className="between list-controls">
             <h2>All subscriptions</h2>
@@ -146,43 +103,28 @@ export function SubscriptionsPage() {
           </div>
 
           {shown.length === 0 && <p className="muted">Nothing {filter.toLowerCase()} right now.</p>}
-          <div className="stubs">
-            {shown.map((s, idx) => (
-              <motion.article
-                key={s.id ?? `d-${s.name}`}
-                className={`stub sub-stub status-${s.status.toLowerCase()}`}
-                initial={reduce ? false : { opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.2, delay: Math.min(idx, 5) * 0.02, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <div className="stub-top">
-                  <ServiceLogo name={s.name} logoKey={s.logoKey} domain={s.domain} />
-                  <div className="stub-title"><strong>{s.name}</strong><div className="muted small">{formatINR(s.amountPaise)} · {CADENCE_LABELS[s.cadence]}</div></div>
-                  {s.source === "DETECTED" ? <span className="cadence">Detected</span> : s.status !== "ACTIVE" && <span className="cadence">{s.status === "PAUSED" ? "Paused" : "Cancelled"}</span>}
-                </div>
-                <div className="stub-perf" aria-hidden />
-                <dl>
-                  <dt>{s.status === "ACTIVE" ? "Next renewal" : "Was due"}</dt><dd>{formatDate(s.nextDate)}</dd>
-                  <dt>Per year</dt><dd>{formatINR(s.annualCostPaise)}</dd>
-                  {s.method && <><dt>Paid with</dt><dd>{PAYMENT_METHOD_LABELS[s.method]}</dd></>}
-                </dl>
-                <div className="stub-foot">
-                  {s.status === "ACTIVE" ? <DueBadge days={s.daysUntil} /> : <span />}
-                  {s.priceChanged && s.previousAmountPaise && <span className="badge warn">Was {formatINR(s.previousAmountPaise)}</span>}
-                  <span className="grow" />
-                  {s.source === "DETECTED" ? (
-                    <button type="button" onClick={() => open(s)}><Plus size={15} aria-hidden /> Track</button>
-                  ) : (
-                    <>
-                      {s.status === "ACTIVE" && <button type="button" className="icon-btn" onClick={() => void setStatus(s, "PAUSED")} aria-label={`Pause ${s.name}`}><Pause size={16} aria-hidden /></button>}
-                      {s.status === "PAUSED" && <button type="button" className="icon-btn" onClick={() => void setStatus(s, "ACTIVE")} aria-label={`Resume ${s.name}`}><Play size={16} aria-hidden /></button>}
-                      <button type="button" className="icon-btn" onClick={() => open(s)} aria-label={`Edit ${s.name}`}><Pencil size={16} aria-hidden /></button>
-                    </>
-                  )}
-                </div>
-              </motion.article>
+          <ul className="sub-list card">
+            {shown.map((s) => (
+              <li key={s.id ?? `d-${s.name}`}>
+                <button type="button" className={`sub-row status-${s.status.toLowerCase()}`} onClick={() => open(s)} aria-label={`${s.name}, ${formatINR(s.amountPaise)} ${CADENCE_LABELS[s.cadence].toLowerCase()}. ${s.source === "DETECTED" ? "Track" : "Edit"}`}>
+                  <ServiceLogo name={s.name} logoKey={s.logoKey} domain={s.domain} size={40} />
+                  <span className="sub-text">
+                    <b>{s.name}</b>
+                    <span className="muted small">
+                      {formatINR(s.amountPaise)} · {CADENCE_LABELS[s.cadence]}
+                      {s.priceChanged && s.previousAmountPaise ? ` · was ${formatINR(s.previousAmountPaise)}` : ""}
+                    </span>
+                  </span>
+                  <span className="sub-when">
+                    {s.source === "DETECTED" ? <span className="cadence">Detected</span>
+                      : s.status !== "ACTIVE" ? <span className="cadence">{s.status === "PAUSED" ? "Paused" : "Cancelled"}</span>
+                      : <DueBadge days={s.daysUntil} />}
+                    <span className="muted small">{formatDate(s.nextDate)}</span>
+                  </span>
+                </button>
+              </li>
             ))}
-          </div>
+          </ul>
         </>
       )}
 

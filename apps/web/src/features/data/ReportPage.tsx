@@ -54,7 +54,7 @@ export function ReportPage() {
             <thead><tr><th scope="col">Date</th><th scope="col">Description</th><th scope="col">Category</th><th scope="col">Amount</th></tr></thead>
             <tbody>
               {[...txns.data].sort((a, b) => a.date.localeCompare(b.date)).map((t) => (
-                <tr key={t.id}><td>{t.date.slice(8)}/{t.date.slice(5, 7)}</td><td className="wide">{t.description} <SourceBadge type={t.sourceType} /></td><td>{name(t.categoryId)}</td><td>{signedINR(t.amountPaise, formatINR)}</td></tr>
+                <tr key={t.id}><td>{t.date.slice(8)}/{t.date.slice(5, 7)}</td><td className="wide">{t.description} <SourceBadge type={t.sourceType} labelled /></td><td>{name(t.categoryId)}</td><td>{signedINR(t.amountPaise, formatINR)}</td></tr>
               ))}
             </tbody>
           </table>
