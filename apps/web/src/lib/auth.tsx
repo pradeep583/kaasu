@@ -23,8 +23,6 @@ interface AuthCtx {
   login: (email: string, password: string) => Promise<void>;
   register: (email: string, password: string, name?: string) => Promise<void>;
   resetPassword: (email: string, code: string, newPassword: string) => Promise<void>;
-  /** Same, with the 6-digit code that was emailed. */
-  resetWithEmailCode: (email: string, code: string, newPassword: string) => Promise<void>;
   logout: () => Promise<void>;
 }
 
@@ -59,7 +57,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(created);
     },
     resetPassword: async (email, code, newPassword) => setUser(await api<User>("/auth/reset", { method: "POST", body: { email, code, newPassword } })),
-    resetWithEmailCode: async (email, code, newPassword) => setUser(await api<User>("/auth/otp/reset", { method: "POST", body: { email, code, newPassword } })),
     logout: async () => {
       await api("/auth/logout", { method: "POST" });
       clearCache();

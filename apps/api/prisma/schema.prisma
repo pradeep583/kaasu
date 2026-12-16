@@ -42,7 +42,6 @@ model User {
   name               String?
   passwordHash       String
   recoveryHash       String? // hashed recovery code, for a forgotten password
-  emailVerifiedAt    DateTime?
   monthlyBudgetPaise Float? // one overall limit applied to every month
   createdAt          DateTime @default(now())
 
@@ -334,18 +333,4 @@ model Loan {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
-}
-
-/// A one-time code sent by email. Only its hash is kept; it expires, counts wrong tries and works once.
-model EmailCode {
-  id        String    @id @default(cuid())
-  email     String
-  purpose   String // reset | verify
-  codeHash  String
-  expiresAt DateTime
-  attempts  Int       @default(0)
-  usedAt    DateTime?
-  createdAt DateTime  @default(now())
-
-  @@index([email, purpose, createdAt])
 }
