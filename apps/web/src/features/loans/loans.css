@@ -1,0 +1,13 @@
+.loan-total { display: flex; gap: 32px; flex-wrap: wrap; }
+.loan-total div { display: grid; gap: 4px; }
+.loan-total strong { font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.loan-card h2 { margin: 0; overflow-wrap: anywhere; }
+.loan-left { margin: 8px 0; }
+.loan-left strong { font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.loan-bar { height: 8px; border-radius: 999px; background: var(--rule); overflow: hidden; }
+.loan-bar i { display: block; height: 100%; background: var(--bank); border-radius: 999px; }
+.loan-facts { margin: 12px 0 0; display: grid; gap: 8px; }
+.loan-facts div { display: flex; justify-content: space-between; gap: 16px; }
+.loan-facts dt { color: var(--ink-2); }
+.loan-facts dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.loan-add { align-self: flex-start; }

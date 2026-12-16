@@ -1,0 +1,9 @@
+.tour { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
+.tour-icon { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--paper); border: 1px solid var(--rule); }
+.tour h3 { margin: 4px 0 0; font-size: 1.25rem; }
+.tour p { margin: 0; max-width: 34ch; min-height: 4.8em; }
+.tour-dots { display: flex; gap: 8px; }
+.tour-dots i { width: 8px; height: 8px; border-radius: 999px; background: var(--rule); }
+.tour-dots i.on { width: 24px; background: var(--bank); }
+.tour-next { width: 100%; min-height: 48px; justify-content: center; }
+.tour-skip { min-height: 44px; }

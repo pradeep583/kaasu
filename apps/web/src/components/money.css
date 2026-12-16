@@ -1,0 +1,8 @@
+.keypad-dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 95; margin: 0 auto; max-width: 460px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--sheet); border-radius: 26px 26px 0 0; box-shadow: 0 -12px 32px -16px rgba(8, 12, 28, 0.45); animation: dock-up 0.3s cubic-bezier(0.32, 0.72, 0, 1); }
+.keypad-dock .keypad { margin: 0; animation: none; }
+:root[data-theme] .keypad-dock .keypad button { min-height: 48px; border: 0; border-radius: 18px; background: var(--paper); box-shadow: none; font-size: 1.5rem; justify-content: center; }
+:root[data-theme] .keypad-dock .keypad button:is(.op, .clear) { background: var(--rule-soft); }
+:root[data-theme] .keypad-dock .keypad button.equals { background: var(--bank); color: var(--on-bank); }
+:root[data-theme] .keypad-dock .keypad button.done { background: var(--ink); color: var(--sheet); font-size: 1.05rem; }
+body[data-keypad] :is(.sheet-body, main) { padding-bottom: 350px; }
+@keyframes dock-up { from { transform: translateY(100%); } }

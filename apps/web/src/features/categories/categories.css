@@ -1,0 +1,14 @@
+.cat-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.cat-row { display: flex; align-items: center; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--glass-line); }
+.cat-row:last-child { border-bottom: 0; }
+.cat-row.is-hidden .cat-name { color: var(--ink-2); }
+.cat-name { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 8px; }
+.icon-grid label { position: relative; flex-direction: row; justify-content: center; padding: 6px; border-radius: var(--r-sm); cursor: pointer; border: 0; }
+.icon-grid label.on { background: color-mix(in srgb, var(--bank) 14%, transparent); }
+.icon-grid input, .swatches input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.icon-grid label:has(input:focus-visible), .swatches label:has(input:focus-visible) { outline: 2px solid var(--bank); outline-offset: 2px; }
+.swatches { display: flex; flex-wrap: wrap; gap: 10px; }
+.swatches label { position: relative; width: 32px; height: 32px; padding: 0; border-radius: 50%; cursor: pointer; border: 3px solid transparent; box-shadow: 0 0 0 1px var(--rule); }
+.swatches label.on { border-color: var(--sheet); box-shadow: 0 0 0 2px var(--ink); }
+.swatches label.auto { width: auto; height: 32px; padding: 0 14px; border-radius: 999px; display: inline-flex; align-items: center; flex-direction: row; background: var(--glass-thick); font-size: 0.85rem; color: var(--ink); }

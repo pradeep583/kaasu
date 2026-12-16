@@ -1,0 +1,16 @@
+.amount-wrap { display: grid; gap: 6px; }
+.amount-total { font: 600 1.15rem var(--font-body); font-variant-numeric: tabular-nums; color: var(--ink); }
+.keypad { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 4px; animation: keypad-in 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+.keypad button { display: grid; place-items: center; min-height: 54px; padding: 0; border: 1px solid var(--rule); border-radius: 14px; background: var(--sheet); color: var(--ink); font: 500 1.45rem var(--font-body); font-variant-numeric: tabular-nums; box-shadow: none; touch-action: manipulation; }
+.keypad button.op, .keypad button.clear { background: var(--rule-soft); }
+.keypad button.clear { color: var(--stamp); font-weight: 600; }
+.keypad button.equals { grid-row: span 2; background: var(--bank); border-color: var(--bank); color: var(--on-bank); }
+.keypad button:active { background: var(--rule); }
+.keypad button.done { grid-column: 1 / -1; min-height: 48px; background: var(--ink); border-color: var(--ink); color: var(--sheet); font-size: 1.05rem; font-weight: 600; }
+@keyframes keypad-in { from { opacity: 0; transform: translateY(10px); } }
+.amount-card { display: flex; align-items: center; gap: 6px; min-height: 58px; padding: 0 18px; border: 1.5px solid transparent; border-radius: 18px; background: color-mix(in srgb, var(--ink) 6%, transparent); transition: border-color 0.15s var(--ease); }
+.amount-card:focus-within { border-color: var(--bank); }
+.amount-card[data-invalid="true"] { border-color: var(--stamp); }
+.amount-currency { flex: none; font: 600 1.4rem var(--font-display); color: var(--ink-2); }
+:root[data-theme] .amount-card input.amount-field { flex: 1; min-width: 0; min-height: 52px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; font: 700 1.6rem/1.2 var(--font-display); font-variant-numeric: tabular-nums; }
+:root[data-theme] .amount-card input.amount-field:focus-visible { border: 0; box-shadow: none; outline: none; }

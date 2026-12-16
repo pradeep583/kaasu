@@ -1,0 +1,1 @@
+.source-badge { display: inline-flex; align-items: center; gap: 3px; padding: 0 6px; border: 1px solid var(--line, currentColor); border-radius: 999px; font-size: 0.72rem; font-weight: 600; line-height: 1.5; white-space: nowrap; vertical-align: middle; }

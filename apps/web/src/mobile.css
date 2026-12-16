@@ -1,0 +1,347 @@
+/* ---------- Phone experience: Material 3 structure wearing the current Kaasu theme ---------- */
+.nav-label .short { display: none; }
+.nav-add { display: none; }
+.fab-add, .pull-dot, .cmd-back { display: none; }
+.cmd-section { padding: 12px 14px 4px; font-size: 0.82rem; font-weight: 600; color: var(--ink-2); }
+.cmd-row-text { display: grid; min-width: 0; text-align: left; }
+.cmd-row-text > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cmd-amt { margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.cmd-head { display: flex; align-items: center; }
+.cmd-head input { flex: 1; min-width: 0; }
+
+.ripple-clip { position: fixed; z-index: 100; overflow: hidden; pointer-events: none; }
+.ripple-clip > span { position: absolute; border-radius: 50%; background: currentColor; }
+
+/* Swipeable transaction rows (touch only) */
+li.swipe { position: relative; display: block; padding: 0; overflow: hidden; }
+.swipe-face { position: relative; z-index: 1; touch-action: pan-y; }
+.swipe-under { position: absolute; inset: 0; display: flex; align-items: center; gap: 8px; padding: 0 20px; font-weight: 600; }
+.swipe-under.edit { justify-content: flex-start; background: color-mix(in srgb, var(--bank) 20%, transparent); color: var(--ink); }
+.swipe-under.delete { justify-content: flex-end; background: color-mix(in srgb, var(--stamp) 22%, transparent); color: var(--ink); }
+
+@media (pointer: coarse), (hover: none) {
+  html { -webkit-tap-highlight-color: transparent; }
+  body { overscroll-behavior-y: contain; }
+  /* App chrome should not behave like selectable web text. */
+  .rail, .topbar, .fab-add, .sheet-top, button { -webkit-user-select: none; user-select: none; }
+}
+
+@media (max-width: 760px) {
+  /* Navigation bar: docked, labelled, with a pill that slides behind the active icon. */
+  .shell { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+  .rail { left: 0; right: 0; bottom: 0; border-radius: 0; border-width: 1px 0 0; box-shadow: none; padding: 0 4px env(safe-area-inset-bottom); background: var(--sheet); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .rail nav { overflow: visible; gap: 0; }
+  .rail nav .nav-item, .rail nav button.nav-item.nav-more { height: 72px; padding: 12px 0 10px; gap: 6px; justify-content: flex-start; background: transparent; border: 0; font-size: 0.75rem; font-weight: 500; color: var(--ink-2); }
+  .rail nav .nav-item.active, .rail nav button.nav-item.nav-more.active { color: var(--ink); font-weight: 700; }
+  .nav-item svg { width: 22px; height: 22px; margin: 1px 0; transition: transform 0.25s var(--ease); }
+  .nav-item.active svg { color: var(--bank); stroke-width: 2.4; }
+  .nav-item .ribbon { inset: 8px auto auto 50%; width: 60px; height: 32px; margin-left: -30px; border-radius: 16px; background: color-mix(in srgb, var(--bank) 18%, transparent); box-shadow: none; }
+  .rail nav button.nav-more.active::before { content: ""; position: absolute; top: 8px; left: 50%; width: 60px; height: 32px; margin-left: -30px; border-radius: 16px; background: color-mix(in srgb, var(--bank) 18%, transparent); }
+  .nav-label .long.has-short { display: none; }
+  .nav-label .short { display: inline; }
+
+  /* Top bar stays with you and gains a surface once content scrolls under it. */
+  .topbar { position: sticky; top: 0; z-index: 15; gap: 2px; margin: calc(-22px - env(safe-area-inset-top)) -16px 14px; padding: calc(10px + env(safe-area-inset-top)) 8px 10px 16px; border-bottom: 1px solid transparent; }
+  .topbar[data-scrolled="true"] { background: var(--sheet); border-bottom-color: var(--rule); }
+  .topbar .search-btn { flex: 1; min-height: 52px; margin-right: 6px; padding: 0 18px; border-radius: 26px; justify-content: flex-start; font-size: 1rem; }
+  .topbar .search-btn span { gap: 12px; }
+
+  .pull-dot { display: grid; place-items: center; position: fixed; z-index: 40; left: 50%; top: calc(env(safe-area-inset-top) - 6px); width: 40px; height: 40px; border-radius: 50%; background: var(--sheet); color: var(--bank); box-shadow: var(--shadow-hover); opacity: 0; transform: translate(-50%, 0); pointer-events: none; }
+  .pull-dot.settle { transition: transform 0.25s var(--ease), opacity 0.2s; }
+
+  /* Search takes the whole screen, with a way back at the top left. */
+  .cmd-backdrop { padding: 0; place-items: stretch; background: var(--paper); -webkit-backdrop-filter: none; backdrop-filter: none; z-index: 60; }
+  .cmd { width: 100%; height: 100dvh; display: flex; flex-direction: column; border: 0; border-radius: 0; background: var(--paper); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .cmd-head { padding: calc(8px + env(safe-area-inset-top)) 8px 8px 4px; border-bottom: 1px solid var(--rule); }
+  .cmd .cmd-head input { border: 0; min-height: 52px; font-size: 1.05rem; background: transparent; box-shadow: none; }
+  button.cmd-back { display: inline-grid; }
+  .cmd ul { flex: 1; max-height: none; padding: 4px 8px calc(16px + env(safe-area-inset-bottom)); }
+  .cmd li button { min-height: 60px; gap: 14px; }
+  .cmd-foot { display: none; }
+
+  .more-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  /* Always at the top on a phone: clear of the bar, the keys and the keyboard, and never jumping between places. */
+  .toasts { top: calc(12px + env(safe-area-inset-top)); bottom: auto; }
+}
+
+/* "More" pages as large tiles */
+.more-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
+.more-grid a { display: grid; justify-items: center; gap: 8px; padding: 14px 4px; border-radius: var(--r-md); color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.85rem; text-align: center; }
+.more-grid a i { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 18px; background: color-mix(in srgb, var(--bank) 13%, transparent); color: var(--bank); }
+.more-grid a[aria-current="page"] i { background: var(--bank); color: var(--on-bank); }
+.more-out { margin-top: 12px; width: 100%; justify-content: center; }
+
+
+.swipe-face.txn { border-bottom: 1px solid var(--glass-line); background: var(--sheet); }
+.swipe-face.txn.review { background: color-mix(in srgb, var(--stamp) 6%, var(--sheet)); }
+li.swipe:last-child > .swipe-face { border-bottom: 0; }
+
+/* ---------- Sign in ---------- */
+.auth-hello { display: none; }
+.auth-input { position: relative; display: block; }
+.auth-input > svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--ink-2); pointer-events: none; }
+.auth-field .auth-input input { width: 100%; padding-left: 44px; }
+.auth-field .auth-input.has-toggle input { padding-right: 52px; }
+.auth-input button.password-toggle { position: absolute; right: 2px; top: 50%; transform: translateY(-50%); margin: 0; }
+
+@media (max-width: 760px) {
+  .auth-wrap { display: flex; flex-direction: column; min-height: 100dvh; }
+  .auth-art { display: none; }
+  .auth-form-wrap { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 24px; padding: calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom)); }
+  .auth-hello { display: grid; justify-items: center; gap: 10px; text-align: center; }
+  .auth-hello h1 { margin: 6px 0 0; font-size: 1.75rem; line-height: 1.15; text-wrap: balance; }
+  .auth-hello p { margin: 0; max-width: 30ch; color: var(--ink-2); }
+  .auth-hello-mark { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 24px; background: var(--sheet); box-shadow: var(--shadow-hover); }
+  .auth-form-wrap .auth { margin: 0 auto; padding: 0; border: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .auth-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: -1px; }
+  .auth-field .auth-input input { min-height: 56px; border-radius: 16px; }
+  .auth-submit { min-height: 56px; border-radius: 28px; font-size: 1.05rem; }
+}
+/* The one entrance moment of the sign-in screen. */
+@media (max-width: 760px) {
+  .auth-hello-mark { animation: mark-in 0.3s cubic-bezier(0.05, 0.7, 0.1, 1) backwards; }
+}
+@keyframes mark-in { from { opacity: 0; transform: translateY(16px) scale(0.8); } }
+
+.txn-list:has(li.swipe) { padding: 0; overflow: hidden; }
+@media (max-width: 760px) {
+  .rail nav .nav-item, .rail nav button.nav-item.nav-more { line-height: 14px; }
+  .rail nav button.nav-item.nav-more { margin: 0; min-height: 0; border-radius: 0; }
+}
+
+/* Older Android WebViews (before Chrome 111) have no color-mix(): give the important tints a plain colour. */
+@supports not (color: color-mix(in srgb, red, blue)) {
+  .nav-item .ribbon, .rail nav button.nav-more.active::before, .more-grid a i, .swipe-under.edit, .swipe-under.delete, .cmd li button[aria-selected="true"] { background: var(--rule-soft); }
+  .swipe-face.txn.review { background: var(--sheet); }
+}
+
+/* Opening screen, while the records on this phone are being opened. */
+.boot { min-height: 100dvh; display: grid; align-content: center; justify-items: center; gap: 18px; padding: 24px; text-align: center; color: var(--ink-2); }
+.boot p { margin: 0; }
+.boot-bar { width: 140px; height: 4px; border-radius: 2px; overflow: hidden; background: var(--rule-soft); }
+.boot-bar i { display: block; width: 40%; height: 100%; border-radius: 2px; background: var(--bank); }
+.boot-bar i { animation: boot-slide 1.1s cubic-bezier(0.2, 0, 0, 1) infinite; }
+@keyframes boot-slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+
+/* The coin mark brings its own solid tile: no theme tinting, no glow. */
+.logo-mark { filter: none; }
+.auth-hello-mark { background: none; box-shadow: none; }
+
+/* No shine sweeping across buttons, no icons growing. */
+button::after, .btn::after { display: none; }
+.nav-item svg { transition: none; }
+.card, .sheet, .stub { transition: none; }
+
+/* ---------- Kaasu theme accents: gold marks where you are and the one main action ---------- */
+[data-theme="kaasu"] .nav-item .ribbon, [data-theme="kaasu"] .rail nav button.nav-more.active::before { background: #f5b301; }
+[data-theme="kaasu"] .nav-item.active svg { color: #141414; }
+@media (min-width: 761px) { [data-theme="kaasu"] .nav-item.active { color: var(--ink); } [data-theme="kaasu"] .nav-item .ribbon { background: color-mix(in srgb, #f5b301 28%, transparent); } }
+
+/* ---------- Home ---------- */
+.summary { padding: 20px; margin-bottom: 14px; }
+.summary-label { margin: 0; font: 500 0.95rem var(--font-body); letter-spacing: 0; color: var(--ink-2); }
+.summary-figure { margin: 2px 0 14px; font: 700 clamp(2.2rem, 11vw, 3rem) / 1.1 var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.summary-meter { height: 8px; border-radius: 4px; overflow: hidden; background: var(--rule-soft); }
+.summary-meter i { display: block; height: 100%; background: #f5b301; }
+.summary-meter i.over { background: var(--stamp); }
+.summary-note { margin: 8px 0 0; font-size: 0.92rem; color: var(--ink-2); }
+.summary-note b { color: var(--ink); }
+.summary-note b.neg { color: var(--stamp); }
+.summary-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--rule); }
+.summary-stats dt { font-size: 0.8rem; color: var(--ink-2); }
+.summary-stats dd { margin: 2px 0 0; font-weight: 600; font-size: clamp(0.88rem, 3.9vw, 1.1rem); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 18px; max-width: 460px; }
+.quick a { display: grid; justify-items: center; gap: 6px; padding: 4px 0; color: var(--ink); text-decoration: none; font-size: 0.84rem; font-weight: 500; touch-action: manipulation; }
+.quick i { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 18px; background: var(--sheet); border: 1px solid var(--rule); }
+.quick i.primary-tile { background: #f5b301; border-color: #f5b301; color: #141414; }
+.quick a:active i { transform: scale(0.94); }
+.spend-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.spend-list li { display: grid; gap: 6px; }
+.spend-bar { display: block; height: 6px; border-radius: 3px; overflow: hidden; background: var(--rule-soft); }
+.spend-bar i { display: block; height: 100%; border-radius: 3px; }
+
+.sheet-backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+.check-row.motion-row { min-height: 44px; align-items: center; cursor: pointer; font-size: 1rem; }
+.motion-row input { width: 22px; height: 22px; flex: none; }
+
+/* ---------- Bottom bar: + in the middle, and it moves ---------- */
+@media (max-width: 760px) {
+  .rail nav .nav-item.tuck { display: none; }
+  .rail nav .nav-add { display: grid; place-items: start center; flex: 1; min-width: 0; height: 72px; text-decoration: none; }
+  .nav-add i { display: grid; place-items: center; width: 60px; height: 60px; margin-top: -20px; border-radius: 50%; background: var(--primary-bg); color: var(--on-bank); border: 4px solid var(--sheet); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24); transition: transform 0.15s var(--ease); }
+  [data-theme="kaasu"] .nav-add i { background: #f5b301; color: #141414; }
+  .nav-add:active i { transform: scale(0.9); }
+  .rail { transition: transform 0.25s var(--ease); }
+  .rail[data-away="true"] { transform: translateY(calc(100% + 40px)); }
+  .rail:focus-within { transform: none; }
+  /* The chosen tab's icon hops as the pill arrives under it. */
+  .rail nav .nav-item.active svg, .rail nav button.nav-more.active svg { position: relative; animation: tab-hop 0.3s var(--ease); }
+}
+@keyframes tab-hop { 0% { transform: scale(0.75) translateY(3px); } 60% { transform: scale(1.18) translateY(-3px); } 100% { transform: none; } }
+
+/* Large balances stay on one line: columns take the room their number needs. */
+.summary-stats { grid-template-columns: repeat(3, auto); justify-content: space-between; }
+.summary-stats dd { white-space: nowrap; overflow-wrap: normal; font-size: clamp(0.82rem, 3.7vw, 1.1rem); }
+
+/* ---------- Small movements: each one answers something you did ---------- */
+.summary-meter i { transform-origin: left; animation: meter-in 0.3s var(--ease); }
+@keyframes meter-in { from { transform: scaleX(0); } }
+.cal-grid { animation: soft-in 0.2s ease-out; }
+@keyframes soft-in { from { opacity: 0; } }
+/* Things you tap give a little under your finger. */
+.quick i, .more-grid a i, .cal-num, .txn-main { transition: transform 0.15s var(--ease); }
+.more-grid a:active i { transform: scale(0.92); }
+button.cal-day:active .cal-num { transform: scale(1.25); }
+.txn-main:active:not(:disabled) { transform: scale(0.98); }
+
+/* ---------- Readable text and easy targets on phones ---------- */
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  button.swatch-btn { width: 44px; height: 44px; min-height: 44px; }
+  button.swatch-btn.swatch-default { width: auto; }
+  /* Small text links get a full-size area to tap without moving anything around them. */
+  .sheet-head a, .insight a, .chart-table summary, a.small { position: relative; }
+  .sheet-head a::before, .insight a::before, .chart-table summary::before, a.small::before { content: ""; position: absolute; left: -6px; right: -6px; top: 50%; height: 44px; transform: translateY(-50%); }
+}
+
+/* Category list: icon and name sit together, like the other dropdown panels. */
+.select-pop.category-pop li { justify-content: flex-start; gap: 10px; }
+
+/* Small text links get a finger-sized hit area without moving anything. */
+@media (max-width: 760px) {
+  .sheet-head a, .holding-name a, .report .no-print a { display: inline-block; padding: 12px 14px; margin: -12px -14px; }
+}
+
+/* ---------- Movement that follows your finger. Only transform and opacity, so it stays smooth. ---------- */
+.sheet-move { position: relative; display: flex; justify-content: center; width: 100%; pointer-events: none; will-change: transform; }
+.sheet-move > * { pointer-events: auto; }
+@media (max-width: 760px) {
+  .main { overflow-x: clip; }
+  /* Pages arrive from the side you're heading to. */
+  .page.nav-fwd { animation: page-from-right 0.22s cubic-bezier(0.2, 0, 0, 1); }
+  .page.nav-back { animation: page-from-left 0.22s cubic-bezier(0.2, 0, 0, 1); }
+  .tab-panel, .cal-grid { animation: panel-fade 0.2s ease-out; }
+  /* Dropdowns rise from the bottom of the screen. */
+  .picker-pop.select-pop { animation: panel-up 0.22s cubic-bezier(0.2, 0, 0, 1); }
+  .select-scrim { animation: soft-in 0.2s ease-out; }
+}
+@keyframes page-from-right { from { opacity: 0.3; transform: translateX(32px); } }
+@keyframes page-from-left { from { opacity: 0.3; transform: translateX(-32px); } }
+@keyframes panel-fade { from { opacity: 0; transform: translateY(8px); } }
+@keyframes panel-up { from { opacity: 0.6; transform: translateY(100%); } }
+
+/* ---------- Finger-sized: bigger icons, bigger targets ---------- */
+@media (max-width: 760px) {
+  .rail nav .nav-item, .rail nav button.nav-item.nav-more { height: 76px; padding: 10px 0 8px; font-size: 0.8rem; }
+  .rail nav .nav-item svg, .rail nav button.nav-more svg { width: 26px; height: 26px; margin: 4px 0; }
+  .rail nav .nav-item .ribbon, .rail nav button.nav-more.active::before { top: 10px; width: 64px; height: 34px; margin-left: -32px; border-radius: 17px; }
+
+  /* The + sits inside the bar, level with the other tabs, instead of poking out above it. */
+  .rail nav .nav-add { place-items: center; height: 76px; }
+  .rail nav .nav-add i { width: 58px; height: 58px; margin: 0; border: 0; border-radius: 20px; box-shadow: none; }
+  .rail nav .nav-add svg { width: 32px; height: 32px; }
+
+  .topbar .icon-btn svg { width: 26px; height: 26px; }
+  .topbar .search-btn svg { width: 22px; height: 22px; }
+  .icon-btn svg { width: 22px; height: 22px; }
+
+  .quick i { width: 64px; height: 64px; border-radius: 21px; }
+  .quick i svg { width: 28px; height: 28px; }
+  .quick a { font-size: 0.9rem; gap: 8px; }
+  .more-grid a { font-size: 0.92rem; padding: 10px 4px; }
+  .more-grid a i { width: 64px; height: 64px; border-radius: 21px; }
+  .more-grid a i svg { width: 28px; height: 28px; }
+}
+
+/* ---------- Tidier spacing on phones ---------- */
+@media (max-width: 760px) {
+  /* The drag handle was leaving a large blank band above every sheet's title. */
+  .sheet-grab { min-height: 26px; padding: 8px 0; }
+  .sheet-top { padding-top: 0; }
+
+  .page > h1 { margin-bottom: 16px; }
+
+  /* A transaction is one line: its category, what it was, and how much. */
+  .txn-list li .txn-main { min-height: 52px; padding: 8px; }
+
+  .holding-row { row-gap: 0; }
+  .holding-row .row { margin: -4px -10px -8px 0; }
+
+  /* Import steps in one row: number on top, name underneath. */
+  .stepper { flex-wrap: nowrap; }
+  .stepper li { flex: 1 1 0; min-width: 0; flex-direction: column; gap: 6px; text-align: center; font-size: 0.78rem; line-height: 1.25; justify-content: flex-start; }
+  .stepper li:not(:last-child)::after { position: absolute; top: 12px; left: calc(50% + 20px); width: calc(100% - 40px); flex: none; margin: 0; }
+}
+
+/* ---------- Transitions: quick to start, soft to land ---------- */
+@media (max-width: 760px) {
+  /* A new page glides in from the side you're heading to, top first. */
+  .page.nav-fwd { --enter-x: 32px; animation: none; }
+  .page.nav-back { --enter-x: -32px; animation: none; }
+  .page.nav-fwd > *, .page.nav-back > * { animation: page-enter 0.38s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+  .page > :nth-child(2) { animation-delay: 0.045s !important; }
+  .page > :nth-child(3) { animation-delay: 0.09s !important; }
+  .page > :nth-child(n + 4) { animation-delay: 0.135s !important; }
+  .page > div.tab-panel, .page > div.filter-panel { animation: panel-fade 0.28s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+  .tab-panel, .cal-grid { animation-duration: 0.28s; }
+
+  .picker-pop.select-pop { animation: panel-up 0.34s cubic-bezier(0.32, 0.72, 0, 1); }
+
+  /* The tiles in More arrive just behind the sheet. */
+  .more-grid a { animation: tile-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+  .more-grid a:nth-child(-n + 3) { animation-delay: 0.07s; }
+  .more-grid a:nth-child(n + 4):nth-child(-n + 6) { animation-delay: 0.11s; }
+  .more-grid a:nth-child(n + 7) { animation-delay: 0.15s; }
+
+  .rail nav .nav-add i { transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+  .rail nav .nav-add:active i { transform: scale(0.86) rotate(90deg); }
+}
+@keyframes page-enter { from { opacity: 0; transform: translate3d(var(--enter-x, 0), 0, 0); } }
+@keyframes tile-in { from { opacity: 0; transform: translateY(18px) scale(0.9); } }
+:root[data-motion="off"] .nav-add:active i { transform: none !important; }
+
+@media (max-width: 760px) {
+  /* Three across on every phone, so the whole menu fits without scrolling. */
+  .more-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+
+  /* Search and Filters share a line; the date choices sit under them. */
+  .row.filter-bar { display: grid; grid-template-columns: 140px minmax(0, 1fr) auto; gap: 8px; }
+  .row.filter-bar > * { width: 100%; min-width: 0; margin: 0; }
+  .row.filter-bar > .search-field { grid-column: 1 / 3; grid-row: 1; }
+  .row.filter-bar > button[aria-controls="more-filters"] { grid-column: 3; grid-row: 1; }
+  .row.filter-bar > input[type="month"] { grid-column: 2 / -1; }
+  .summary-line { font-size: 0.9rem; }
+  .summary-line :is(b, strong) { white-space: nowrap; }
+
+  .holding-name b { white-space: normal; }
+}
+
+/* ---------- The + is a tab like its neighbours: same shape, same line, with a name ---------- */
+@media (max-width: 760px) {
+  .rail nav .nav-add { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; height: 76px; padding: 10px 0 8px; font-size: 0.8rem; font-weight: 500; line-height: 14px; color: var(--ink-2); }
+  .rail nav .nav-add i { width: 64px; height: 34px; margin: 0; border: 0; border-radius: 17px; background: var(--ink); color: var(--sheet); box-shadow: none; }
+  .rail nav .nav-add svg { width: 24px; height: 24px; transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+  .rail nav .nav-add:active i { transform: scale(0.9); }
+  .rail nav .nav-add:active svg { transform: rotate(90deg); }
+}
+:root[data-motion="off"] .nav-add:active svg { transform: none !important; }
+
+/* After a sheet closes, focus goes back to the tab that opened it. On a touchscreen that drew a box
+   around it; keyboard users on a computer still get the ring. */
+@media (max-width: 760px) and (pointer: coarse) {
+  .rail nav a:focus-visible, .rail nav button:focus-visible, .rail nav button.nav-item.nav-more:focus-visible { outline: none; box-shadow: none; }
+}
+
+/* ---------- One icon style across the bar: only the tab you're on gets a soft tint ---------- */
+@media (max-width: 760px) {
+  .rail nav .nav-add i { background: transparent; color: inherit; }
+  .rail nav .nav-add svg { width: 28px; height: 28px; }
+  [data-theme="kaasu"] .rail nav .nav-item .ribbon, [data-theme="kaasu"] .rail nav button.nav-more.active::before { background: rgba(245, 179, 1, 0.26); }
+  [data-theme="kaasu"] .rail nav .nav-item.active svg { color: var(--ink); }
+
+  /* Shortcut icons sit in soft round tints, without outlines. */
+  [data-theme="kaasu"] .quick i, [data-theme="kaasu"] .more-grid a i { border: 0; border-radius: 50%; background: rgba(245, 179, 1, 0.16); color: var(--ink); }
+  [data-theme="kaasu"] .more-grid a[aria-current="page"] i { background: #f5b301; color: #141414; }
+}

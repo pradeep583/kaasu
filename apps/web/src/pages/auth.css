@@ -1,0 +1,39 @@
+/* Sign in and create account: coins up top, the form below, nothing else to read. */
+.welcome { min-height: 100dvh; display: flex; flex-direction: column; background: var(--paper); }
+.welcome-hero { flex: 1; display: grid; place-content: center; justify-items: center; gap: 6px; padding: calc(24px + env(safe-area-inset-top)) 24px 20px; text-align: center; }
+.welcome-brand { margin: 14px 0 0; font: 700 2.4rem / 1.1 var(--font-display); letter-spacing: -0.03em; }
+.welcome-line { margin: 0; color: var(--ink-2); font-size: 1.02rem; }
+
+.welcome-card { background: var(--sheet); border-radius: 32px 32px 0 0; padding: 26px 22px calc(22px + env(safe-area-inset-bottom)); box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.07); animation: welcome-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.welcome-card > * { width: 100%; max-width: 400px; margin-inline: auto; }
+.welcome-card .auth { border: 0; padding: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.welcome-form { display: flex; flex-direction: column; gap: 12px; }
+.welcome-form h1 { margin: 0 0 4px; font-size: 1.5rem; }
+
+.welcome-field { position: relative; display: block; }
+.welcome-field > svg { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--ink-2); pointer-events: none; }
+.welcome .welcome-field input { width: 100%; min-height: 54px; padding: 0 52px; border: 1.5px solid transparent; border-radius: 27px; background: var(--paper); box-shadow: none; font-size: 16px; }
+.welcome .welcome-field input:focus { border-color: var(--bank); outline: none; }
+.welcome .welcome-field input[aria-invalid="true"] { border-color: var(--stamp); }
+.welcome .welcome-field button.password-toggle { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); margin: 0; }
+.welcome-form .field-error { margin: -4px 18px 0; }
+.welcome-form button.welcome-forgot { align-self: flex-end; min-height: 36px; margin: -4px 6px 0 0; font-size: 0.9rem; }
+.welcome .welcome-form button.welcome-submit { width: 100%; min-height: 54px; justify-content: center; border-radius: 27px; font-size: 1.05rem; font-weight: 600; margin-top: 4px; }
+.welcome-switch { margin: 2px 0 0; display: flex; justify-content: center; align-items: center; gap: 6px; color: var(--ink-2); font-size: 0.95rem; }
+.welcome-switch button.link { min-height: 44px; font-weight: 700; }
+
+/* With the keyboard up there isn't room for both: the form wins. */
+@media (max-height: 600px) {
+  .welcome-hero { flex: 0; padding-bottom: 8px; }
+  .welcome-hero .coins, .welcome-line { display: none; }
+  .welcome-brand { margin: 0; font-size: 1.5rem; }
+  .welcome-card { flex: 1; }
+}
+
+@media (min-width: 761px) {
+  .welcome { flex-direction: row; }
+  .welcome-hero { flex: 1; }
+  .welcome-card { flex: 1; display: grid; align-content: center; border-radius: 32px 0 0 32px; box-shadow: -8px 0 30px rgba(0, 0, 0, 0.07); }
+}
+
+@keyframes welcome-up { from { opacity: 0; transform: translateY(40px); } }

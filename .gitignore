@@ -1,0 +1,56 @@
+# Dependencies
+node_modules/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Build & generated outputs
+dist/
+dist-device/
+web-build/
+*.tsbuildinfo
+coverage/
+.vite/
+.cache/
+.turbo/
+apps/web/src/device/generated/
+apps/web/src/device/schema.prisma
+
+# Releases & mobile binaries
+releases/
+*.apk
+*.aab
+*.ipa
+
+# Mobile / Android / Expo / Capacitor
+.expo/
+.kotlin/
+.gradle/
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem
+
+# Logs & temp files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tmp
+*.bak
+*.swp
+
+# OS, editors & local tool caches
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+.claude/
+.impeccable/

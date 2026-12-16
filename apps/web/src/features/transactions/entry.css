@@ -1,0 +1,80 @@
+/* Adding a transaction gets a whole screen: the amount first, then a tap or two, with the keys under your thumb. */
+.sheet-layer.full .sheet-panel { display: flex; flex-direction: column; height: min(860px, 94dvh); max-height: none; width: min(460px, 100%); background: var(--paper); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.sheet-layer.full .sheet-top { justify-content: flex-start; gap: 8px; padding: 8px 12px; }
+.sheet-layer.full .sheet-top h2 { margin: 0; font-size: 1.15rem; }
+.sheet-layer.full .sheet-body { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+@media (max-width: 759px) {
+  .sheet-layer.full .sheet-move { height: 100%; }
+  .sheet-layer.full .sheet-panel { width: 100%; height: 100%; border: 0; border-radius: 0; box-shadow: none; padding: env(safe-area-inset-top) 0 0; }
+}
+
+.entry { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.entry-main { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 14px; padding: 4px 20px 16px; }
+.entry-main > * { flex: none; }
+.entry .seg.entry-type { align-self: center; }
+.entry .entry-type label { min-width: 120px; justify-content: center; text-align: center; }
+
+.entry-amount { display: grid; justify-items: center; gap: 2px; padding: 6px 0; }
+.entry-figure { display: flex; align-items: baseline; justify-content: center; gap: 6px; width: 100%; font: 700 3.4rem / 1.15 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.entry-figure.long { font-size: 2.2rem; }
+.entry-figure > span { color: var(--ink-2); font-size: 0.65em; }
+.entry-fit { display: inline-grid; min-width: 0; max-width: calc(100% - 48px); }
+.entry-fit::after { content: attr(data-value); visibility: hidden; height: 0; overflow: hidden; white-space: pre; padding-right: 4px; grid-area: 2 / 1; }
+.entry .entry-figure input.entry-amount-input { grid-area: 1 / 1; width: 100%; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; outline: none; font: inherit; letter-spacing: inherit; color: var(--ink); caret-color: var(--bank); }
+.entry-total { font: 500 1.05rem var(--font-body); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+.entry-block { display: grid; gap: 4px; }
+.entry .entry-block input.entry-what { width: 100%; min-height: 52px; border: 0; border-radius: 26px; background: var(--sheet); text-align: center; box-shadow: none; }
+
+/* Categories you can see, swiped sideways, in place of a dropdown. */
+.entry-cats { display: flex; gap: 6px; overflow-x: auto; margin: 0 -20px; padding: 2px 20px; scrollbar-width: none; }
+.entry-cats::-webkit-scrollbar { display: none; }
+.entry .entry-cats button.entry-cat { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; width: 78px; padding: 8px 2px; border: 0; border-radius: 18px; background: transparent; box-shadow: none; transition: background-color 0.15s var(--ease); font-size: 0.75rem; font-weight: 500; line-height: 1.2; color: var(--ink); text-align: center; }
+.entry .entry-cats button.entry-cat > span:last-child { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.entry .entry-cats button.entry-cat.suggested { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+.entry .entry-cats button.entry-cat[aria-checked="true"] { background: color-mix(in srgb, var(--bank) 13%, transparent); font-weight: 700; }
+
+.entry-row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 8px; }
+.entry .entry-row > * { width: 100%; min-width: 0; }
+.entry .entry-row input, .entry .entry-row .select-btn { border: 0; border-radius: 24px; background: var(--sheet); box-shadow: none; }
+
+.entry button.entry-more { align-self: center; display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent; box-shadow: none; color: var(--ink-2); font-weight: 500; }
+.entry-more svg { transition: transform 0.2s ease-out; }
+.entry-more[aria-expanded="true"] svg { transform: rotate(180deg); }
+.entry-extra { animation: keypad-in 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+.entry-delete { align-self: center; }
+
+.entry-bottom { flex: none; display: grid; gap: 8px; padding: 8px 14px calc(12px + env(safe-area-inset-bottom)); background: var(--sheet); border-radius: 24px 24px 0 0; }
+.keypad.flat { margin: 0; gap: 6px; }
+.keypad.flat button { min-height: 52px; border: 0; border-radius: 18px; background: var(--paper); font-size: 1.6rem; }
+.keypad.flat button.op, .keypad.flat button.clear { background: var(--rule-soft); }
+.keypad.flat button.equals { background: var(--bank); color: var(--on-bank); }
+.keypad.flat button:active { background: var(--rule-soft); }
+.entry button.entry-save { width: 100%; min-height: 54px; justify-content: center; border-radius: 27px; font-size: 1.05rem; }
+
+@media (max-height: 740px) {
+  .entry-main { gap: 10px; }
+  .entry-figure { font-size: 2.6rem; }
+  .keypad.flat button { min-height: 44px; font-size: 1.45rem; }
+  .entry button.entry-save { min-height: 48px; }
+}
+
+/* Something you've paid before: one tap fills the whole thing in. */
+.entry-recent { display: flex; gap: 8px; overflow-x: auto; margin: 0 -20px; padding: 0 20px; scrollbar-width: none; }
+.entry-recent::-webkit-scrollbar { display: none; }
+.entry .entry-recent button { flex: none; display: inline-flex; align-items: center; gap: 8px; max-width: 240px; min-height: 40px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 999px; background: var(--sheet); box-shadow: none; font-size: 0.85rem; }
+.entry-recent button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.entry-recent button b { flex: none; font-variant-numeric: tabular-nums; }
+
+/* Most phones: slightly shorter keys, so everything above them stays in view. */
+@media (max-width: 759px) and (max-height: 940px) {
+  .entry-main { gap: 9px; padding-bottom: 8px; }
+  .entry-amount { padding: 0; }
+  .entry-figure { font-size: 2.9rem; }
+  .keypad.flat button { min-height: 50px; }
+  .entry button.entry-save { min-height: 48px; }
+  .entry-cats { flex: none; }
+  .entry .entry-cats button.entry-cat { padding-block: 4px; gap: 3px; }
+  .entry button.entry-more { min-height: 36px; padding-block: 0; }
+}
+:root[data-theme] .entry .entry-row .select-btn { border-radius: 999px; }

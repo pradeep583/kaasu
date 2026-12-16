@@ -1,0 +1,50 @@
+/* One look for every box, list button and action, so nothing on a form feels left over. */
+
+:root[data-theme] :is(.sheet-body, .card, .filter-panel, .sheet) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="search"]), .select-btn):not(.entry *, .amount-field) {
+  min-height: 54px; padding-inline: 18px; font-size: 1rem; border: 1.5px solid transparent; border-radius: 18px;
+  background-color: color-mix(in srgb, var(--ink) 6%, transparent); box-shadow: none;
+}
+:root[data-theme] :is(input:not([type="checkbox"]):not([type="radio"]):not(.amount-field), textarea, .select-btn):focus-visible,
+:root[data-theme] .select-btn[aria-expanded="true"] { outline: none; border-color: var(--bank); box-shadow: 0 0 0 3px color-mix(in srgb, var(--bank) 18%, transparent); }
+:root[data-theme] :is(input, textarea)::placeholder { color: var(--ink-2); opacity: 0.65; font-weight: 400; }
+:root[data-theme] [aria-invalid="true"] { border-color: var(--stamp); }
+
+.select-btn .select-value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+.select-btn > svg:first-child, .select-btn .select-arrow { flex: none; color: var(--ink-2); }
+.select-btn .cat-tile { width: 26px !important; height: 26px !important; flex: none; }
+:root[data-theme] button.date-btn { justify-content: flex-start; font-variant-numeric: tabular-nums; }
+button.date-btn.empty .select-value { color: var(--ink-2); }
+:root[data-theme] .entry .entry-row .date-btn { min-height: 52px; padding: 0 16px; gap: 10px; border: 0; border-radius: 999px; background: var(--sheet); box-shadow: none; }
+:root[data-theme] button { -webkit-tap-highlight-color: transparent; }
+:root[data-theme] button:is(.primary, .danger) { font-weight: 600; }
+
+/* The actions at the end of a form: the main one is wide and first under your thumb. */
+.sheet-body form > button.primary, .sheet-body .form-actions, .account-form > button.primary { width: 100%; }
+.sheet-body .form-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 0; padding-top: 10px; }
+:root[data-theme] .sheet-body :is(form > button.primary, .form-actions button:not(.link)), :root[data-theme] .account-form > button.primary { min-height: 54px; justify-content: center; border-radius: 27px; font-size: 1.05rem; }
+.sheet-body .form-actions button.primary { flex: 2 1 170px; order: 2; }
+.sheet-body .form-actions button:not(.primary):not(.link):not(.danger) { flex: 1 1 100px; order: 1; }
+.sheet-body .form-actions :is(button.link, span) { order: 3; flex: 0 0 100%; justify-content: center; }
+:root[data-theme] .sheet-body .form-actions button.link { min-height: 44px; }
+
+.account-form { flex-direction: column; align-items: stretch; width: 100%; }
+.account-form > * { width: 100%; }
+
+.form-tip { position: fixed; z-index: 210; max-width: calc(100vw - 24px); padding: 10px 14px; border-radius: 14px; background: var(--ink); color: var(--sheet); font-size: 0.95rem; font-weight: 500; pointer-events: none; animation: tip-in 0.2s ease-out; }
+@keyframes tip-in { from { opacity: 0; transform: translateY(-6px); } }
+
+/* A month or date button in a filter row keeps its whole text. */
+.filter-bar .date-btn { flex: 1 1 170px; min-width: 170px; }
+
+.secret { position: relative; display: flex; min-width: 0; }
+.secret input { flex: 1; width: 100%; }
+:root[data-theme] .secret input { padding-right: 52px; }
+:root[data-theme] .secret button.secret-eye { position: absolute; right: 4px; top: 50%; translate: 0 -50%; width: 44px; height: 44px; min-height: 44px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; box-shadow: none; color: var(--ink-2); }
+
+.budget-edit { display: inline-flex; align-items: center; gap: 4px; flex: none; }
+
+/* Four ways to pay don't fit on one line of a phone: two rows of two, not a stretched oval. */
+@media (max-width: 759px) {
+  :root[data-theme] .sub-form .seg-field .seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; border-radius: 26px; }
+  :root[data-theme] .sub-form .seg-field .seg label { justify-content: center; text-align: center; min-height: 44px; }
+}

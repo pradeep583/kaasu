@@ -1,0 +1,41 @@
+.pop-layer { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.pop-scrim { position: absolute; inset: 0; background: rgba(8, 12, 28, 0.55); animation: pop-fade 0.2s ease-out; }
+.pop-panel { position: relative; display: flex; flex-direction: column; gap: 10px; width: min(420px, 100%); max-height: 82dvh; padding: 14px 14px 16px; background: var(--paper); color: var(--ink); border: 1px solid var(--rule); border-radius: 28px; box-shadow: 0 24px 60px -20px rgba(8, 12, 28, 0.55); outline: none; animation: pop-rise 0.32s cubic-bezier(0.32, 0.72, 0, 1); }
+.pop-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 0 0 8px; }
+.pop-head h2 { margin: 0; font-size: 1.15rem; }
+:root[data-theme] .pop-layer button.pop-x { width: 44px; height: 44px; min-height: 44px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; box-shadow: none; color: var(--ink); }
+@media (max-width: 759px) {
+  .pop-layer { align-items: flex-end; padding: 0; }
+  .pop-panel { width: 100%; max-height: 84dvh; border-width: 1px 0 0; border-radius: 32px 32px 0 0; padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
+}
+@keyframes pop-rise { from { opacity: 0; transform: translateY(28px) scale(0.98); } }
+@keyframes pop-fade { from { opacity: 0; } }
+
+/* Lists */
+.opt-search { width: 100%; min-height: 48px; }
+.opt-list { overflow-y: auto; overscroll-behavior: contain; margin: 0; padding: 4px; list-style: none; background: var(--sheet); border-radius: 22px; }
+.opt-list li { display: block; }
+:root[data-theme] .opt-list button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 8px 14px; border: 0; border-radius: 18px; background: transparent; box-shadow: none; color: var(--ink); font-weight: 500; font-size: 1rem; text-align: left; justify-content: flex-start; }
+:root[data-theme] .opt-list button > .cat-tile { flex: none; }
+:root[data-theme] .opt-list button > span:not(.cat-tile) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:root[data-theme] .opt-list button[aria-selected="true"] { background: var(--rule-soft); color: var(--bank); font-weight: 700; }
+.opt-empty { padding: 16px; margin: 0; color: var(--ink-2); }
+
+/* Dates and times */
+.cal-bar { display: flex; align-items: center; justify-content: space-between; }
+:root[data-theme] .pop-panel :is(.cal-bar button, .cal-grid button, .month-grid button, .quick-days button) { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 6px; border: 0; border-radius: 999px; background: transparent; box-shadow: none; color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; justify-content: center; }
+:root[data-theme] .pop-panel .cal-bar .cal-title { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; font-size: 1.05rem; padding: 0 14px; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); justify-items: center; row-gap: 2px; }
+:root[data-theme] .pop-panel .cal-grid button { width: 100%; max-width: 48px; min-width: 0; }
+.cal-grid > i { font-style: normal; font-size: 0.8rem; color: var(--ink-2); padding: 4px 0; }
+.month-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.month-grid.six { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+:root[data-theme] .pop-panel :is(.cal-grid, .month-grid) button[aria-current="date"] { box-shadow: inset 0 0 0 1.5px var(--bank); }
+:root[data-theme] .pop-panel :is(.cal-grid, .month-grid) button[aria-pressed="true"] { background: var(--bank); color: var(--on-bank); font-weight: 700; }
+:root[data-theme] .pop-panel :is(.cal-grid, .month-grid) button:disabled { opacity: 0.3; }
+.quick-days { display: flex; gap: 8px; justify-content: center; }
+:root[data-theme] .pop-panel .quick-days button { padding: 0 18px; background: var(--sheet); }
+.pop-actions { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; }
+:root[data-theme] .pop-panel .pop-actions button { min-height: 52px; justify-content: center; border-radius: 26px; font-size: 1rem; }
+.pop-text { margin: 0; padding: 0 8px; color: var(--ink-2); font-size: 1rem; line-height: 1.5; }
+.time-label { margin: 0; padding: 0 8px; font-size: 0.85rem; color: var(--ink-2); }

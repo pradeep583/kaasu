@@ -1,0 +1,8 @@
+/* Settings: a short menu, then one subject per page. */
+.settings-menu { display: grid; padding: 4px 0; overflow: hidden; }
+:root[data-theme] .settings-menu > :is(a, button) { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; width: 100%; min-height: 64px; margin: 0; padding: 10px 18px; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: var(--ink); text-align: left; text-decoration: none; }
+.settings-menu > * + * { border-top: 1px solid var(--rule) !important; }
+.settings-menu > :active { background: var(--rule-soft); }
+.settings-menu span { display: grid; gap: 1px; }
+.settings-menu b { font-weight: 600; }
+.settings-back { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font-weight: 600; text-decoration: none; }

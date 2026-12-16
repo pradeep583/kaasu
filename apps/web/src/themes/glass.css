@@ -1,0 +1,12 @@
+/*
+ * Glass is only for what floats above the page. On phones that is just the bar: live blur made them stutter,
+ * and a see-through sheet without blur is hard to read.
+ */
+:root[data-theme="glass"][data-mode="light"] { --see-through: rgba(255, 255, 255, 0.86); --see-edge: rgba(255, 255, 255, 0.9); }
+:root[data-theme="glass"][data-mode="dark"] { --see-through: rgba(30, 33, 42, 0.88); --see-edge: rgba(255, 255, 255, 0.14); }
+@media (max-width: 760px) {
+  :root[data-theme="glass"] { --float-bg: var(--see-through); --float-line: var(--see-edge); }
+}
+@media (min-width: 761px) {
+  :root[data-theme="glass"] :is(.rail, .sheet-panel, .toast, .picker-pop.select-pop) { background: var(--see-through); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+}

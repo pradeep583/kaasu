@@ -1,0 +1,51 @@
+.goals-tabs { margin-bottom: 18px; }
+.goals-tabs label { white-space: nowrap; }
+.goal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.goal-card { margin: 0; display: grid; gap: 12px; align-content: start; }
+.goal-top { display: flex; gap: 16px; align-items: center; }
+.goal-top h2 { margin: 0 0 2px; font-size: 1.05rem; overflow-wrap: anywhere; }
+.goal-money strong { font: var(--weight-display) 1.25rem var(--font-display); }
+.goal-card p { margin: 0; font-size: 0.9rem; }
+.goal-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+.ring { position: relative; flex: none; display: grid; place-items: center; }
+.ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.ring .track { fill: none; stroke: var(--rule-soft); }
+.ring .value { fill: none; stroke: var(--bank); stroke-linecap: round; }
+.ring.done .value { stroke: var(--credit); }
+.ring span { font-weight: 600; font-size: 0.9rem; display: grid; place-items: center; }
+
+.emergency { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.emergency p { margin: 0; max-width: 56ch; }
+.emergency h2 { margin: 0 0 4px; }
+
+.plan-form { display: grid; gap: 14px; }
+.plan-form label { display: grid; gap: 5px; font-size: 0.9rem; }
+.plan-form .seg label { display: flex; }
+.icon-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.icon-row button { width: 42px; height: 42px; padding: 0; display: grid; place-items: center; }
+.icon-row button[aria-pressed="true"] { outline: 2px solid var(--bank); outline-offset: 1px; }
+
+.streak-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.streak-row > div { display: flex; flex-direction: column; padding: 14px 16px; margin: 0; }
+.streak-row strong { font: var(--weight-display) 1.6rem var(--font-display); }
+.day-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 6px; list-style: none; margin: 12px 0; padding: 0; }
+.day { aspect-ratio: 1; display: grid; place-items: center; align-content: center; border-radius: var(--r-sm); border: 1px solid var(--rule); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.day.clean { background: color-mix(in srgb, var(--credit) 18%, transparent); border-color: var(--credit); }
+.day.spent { background: color-mix(in srgb, var(--stamp) 14%, transparent); border-color: var(--stamp); }
+.day.future { color: var(--ink-2); border-style: dashed; }
+
+.balance-totals { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-bottom: 16px; }
+.balance-totals div { display: flex; flex-direction: column; }
+.balance-totals strong { font: var(--weight-display) 1.35rem var(--font-display); }
+.person-row, .iou-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 12px; padding: 10px 0; border-bottom: 1px solid var(--rule-soft); }
+.person-row:last-child, .iou-row:last-child { border-bottom: 0; }
+.person-row > span:first-child, .iou-row > span:first-child { min-width: 0; flex: 1 1 150px; overflow-wrap: anywhere; }
+.iou-row.settled { opacity: 0.6; }
+.friend-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.friend-chips button { display: inline-flex; align-items: center; gap: 6px; }
+.add-friend { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+
+/* ---------- Goal reached ---------- */
+.goal-card p.goal-reached, p.goal-reached { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1rem; font-weight: 700; color: var(--credit); }
+.goal-check { position: relative; display: grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 50%; background: var(--credit); color: var(--sheet); }

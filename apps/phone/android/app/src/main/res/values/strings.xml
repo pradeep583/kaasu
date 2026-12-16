@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Kaasu</string>
+    <string name="title_activity_main">Kaasu</string>
+    <string name="package_name">app.ledgerly.phone</string>
+    <string name="custom_url_scheme">app.ledgerly.phone</string>
+    <string name="shortcut_add">Add expense</string>
+    <string name="shortcut_search">Search</string>
+</resources>

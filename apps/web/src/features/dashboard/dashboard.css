@@ -1,0 +1,6 @@
+/* The second half of the top card on Home. */
+.safe { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--rule); }
+.safe h2 { margin: 0; font: 500 0.95rem var(--font-body); color: var(--ink-2); }
+.safe p { margin: 4px 0 0; }
+.safe-figure { font-size: 2rem; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.safe p.safe-figure { margin-top: 8px; }

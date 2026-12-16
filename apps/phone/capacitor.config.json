@@ -1,0 +1,10 @@
+{
+  "appId": "app.ledgerly.phone",
+  "appName": "Kaasu",
+  "webDir": "../web/dist-device",
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css"
+    }
+  }
+}

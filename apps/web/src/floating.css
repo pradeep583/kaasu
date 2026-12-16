@@ -1,0 +1,78 @@
+/*
+ * The phone look, following current phone makers (One UI 8.5, ColorOS 17, iOS 26): a soft bar that
+ * floats above the page (no live blur: it made Android phones stutter), the main action in its own circle beside it, very round shapes, springy presses.
+ */
+:root {
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --float-bg: rgba(255, 255, 255, 0.95);
+  --float-line: rgba(0, 0, 0, 0.07);
+  --float-shadow: 0 8px 28px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+:root[data-mode="dark"] {
+  --float-bg: rgba(46, 46, 52, 0.96);
+  --float-line: rgba(255, 255, 255, 0.12);
+  --float-shadow: 0 8px 28px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 760px) {
+  :root[data-theme] .shell { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
+
+  /* ---------- The floating bar ---------- */
+  :root[data-theme] .rail { padding: 0 12px calc(12px + env(safe-area-inset-bottom)); border: 0; background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; pointer-events: none; }
+  /* The page fades out underneath, so nothing collides with the bar. */
+  :root[data-theme] .rail::before { content: ""; position: absolute; z-index: -1; inset: -16px 0 0; background: linear-gradient(transparent, var(--paper) 78%); }
+  :root[data-theme] .rail nav { position: relative; z-index: 0; flex: 1; min-width: 0; height: 64px; margin-right: 74px; padding: 0 5px; gap: 0; overflow: visible; pointer-events: auto; }
+  :root[data-theme] .rail nav::before { content: ""; position: absolute; z-index: -1; inset: 0; border: 1px solid var(--float-line); border-radius: 32px; background: var(--float-bg); box-shadow: var(--float-shadow); -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+  :root[data-theme] .rail nav .nav-item,
+  :root[data-theme] .rail nav button.nav-item.nav-more { flex: 1 1 0; height: 64px; min-height: 0; margin: 0; padding: 12px 0 9px; gap: 3px; justify-content: flex-start; border: 0; background: transparent; font-size: 0.74rem; line-height: 14px; }
+  :root[data-theme] .rail nav .nav-item svg { width: 25px; height: 25px; margin: 0; }
+  :root[data-theme] .rail nav .nav-item.active svg { color: var(--ink); fill: currentColor; fill-opacity: 0.2; animation: tab-pop 0.4s var(--spring); }
+  :root[data-theme] .rail nav .nav-item .ribbon,
+  :root[data-theme] .rail nav button.nav-item.nav-more.active::before { content: ""; position: absolute; top: 5px; bottom: 5px; left: 1px; right: 1px; width: auto; height: auto; margin: 0; border-radius: 27px; background: var(--bank); box-shadow: none; }
+
+  /* ---------- The main action, in its own circle ---------- */
+  :root[data-theme] .rail nav .nav-add { position: absolute; left: calc(100% + 10px); top: 0; display: grid; place-content: center; place-items: center; gap: 0; flex: none; width: 64px; height: 64px; min-height: 0; padding: 0; border: 1px solid var(--float-line); border-radius: 32px; background: var(--float-bg); box-shadow: var(--float-shadow); -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--ink); transition: transform 0.3s var(--spring), border-radius 0.3s var(--spring); }
+  :root[data-theme] .rail nav .nav-add i { display: grid; place-items: center; width: auto; height: auto; border: 0; background: transparent; box-shadow: none; color: inherit; transform: none; }
+  :root[data-theme] .rail nav .nav-add svg { width: 32px; height: 32px; }
+  :root[data-theme] .rail nav .nav-add:active { transform: scale(0.9); border-radius: 22px; }
+
+  /* ---------- Rounder everything, and a little give when pressed ---------- */
+  :root[data-theme] :is(.card, .sheet, .stub, .summary, .empty-state) { border-radius: var(--r-lg); }
+  :root[data-theme] :is(.primary, .btn, .filter-bar > button, .filter-bar .select-btn, .search-field input, .seg, .seg label) { border-radius: 999px; }
+  :root[data-theme] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), .select-btn):not(.search-field input, .entry input, .entry .select-btn, .filter-bar .select-btn, .amount-field) { border-radius: 18px; }
+  :root[data-theme] .filter-bar input[type="month"] { border-radius: 999px; }
+  :root[data-theme] .picker-pop.select-pop { border-radius: var(--r-lg); }
+  :root[data-theme] .sheet-layer:not(.full) .sheet-panel { border-radius: 32px 32px 0 0; }
+  :root[data-theme] :is(.primary, .btn, .filter-bar > button) { transition: transform 0.3s var(--spring), border-radius 0.3s var(--spring); }
+  :root[data-theme] :is(.primary, .btn, .filter-bar > button):active:not(:disabled) { transform: scale(0.95); border-radius: 16px; }
+  :root[data-theme] :is(.quick, .more-grid) a i { transition: transform 0.3s var(--spring), border-radius 0.3s var(--spring); }
+  :root[data-theme] :is(.quick, .more-grid) a:active i { transform: scale(0.9); border-radius: 20px; }
+  :root[data-theme] .keypad.flat button { transition: transform 0.25s var(--spring), border-radius 0.25s var(--spring); }
+  :root[data-theme] .keypad.flat button:active { transform: scale(0.92); border-radius: 16px; background: var(--rule-soft); }
+}
+@keyframes tab-pop { from { transform: scale(0.7); } }
+:root[data-motion="off"] .rail nav .nav-add:active { transform: none; }
+
+
+/* ---------- One colour rule: whatever is selected wears the theme's colour, including a custom one ---------- */
+@media (max-width: 760px) {
+  :root[data-theme] { --float-bg: var(--sheet); }
+  :root[data-theme] .rail nav .nav-item .ribbon,
+  :root[data-theme] .rail nav button.nav-item.nav-more.active::before { background: var(--bank); }
+  :root[data-theme] .rail nav .nav-item.active,
+  :root[data-theme] .rail nav button.nav-item.nav-more.active { color: var(--on-bank); }
+  :root[data-theme] .rail nav .nav-item.active svg { color: var(--on-bank); }
+
+  /* Icon circles: a faint wash of the same colour. */
+  :root[data-theme] :is(.quick, .more-grid) a i { position: relative; isolation: isolate; border: 0; border-radius: 50%; background: transparent; color: var(--ink); }
+  :root[data-theme] :is(.quick, .more-grid) a i::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--bank); opacity: 0.09; }
+  :root[data-theme] .more-grid a[aria-current="page"] i { background: var(--bank); color: var(--on-bank); }
+  :root[data-theme] .summary-meter i:not(.over) { background: var(--bank); }
+
+  /* Date, month and time boxes had a thin stray arrow; they now show what they open. */
+  :root[data-theme] :is(input[type="date"], input[type="month"], input[type="time"]) { -webkit-appearance: none; appearance: none; padding-right: 46px; background-repeat: no-repeat; background-position: right 15px center; background-size: 20px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2385858f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='3'/%3E%3Cpath d='M16 2v4M8 2v4M3 10h18'/%3E%3C/svg%3E"); }
+  :root[data-theme] input[type="time"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2385858f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E"); }
+  :root[data-theme] input::-webkit-calendar-picker-indicator { opacity: 0; width: 24px; margin-right: -34px; }
+  .select-arrow { width: 20px; height: 20px; }
+}
