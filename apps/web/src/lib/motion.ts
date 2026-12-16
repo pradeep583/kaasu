@@ -21,9 +21,23 @@ export function motionOn(): boolean {
   return chosen ?? !window.matchMedia(DEVICE).matches;
 }
 
+/** Set by the battery watcher below. */
+let lowBattery = false;
+
+/**
+ * "calm" on weaker phones, with Data Saver, or on a low battery that isn't charging: the same screens with
+ * fewer extras (no endless shimmer or pulsing). It never overrides the person's own on/off choice.
+ */
+export function motionLevel(): "full" | "calm" {
+  const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
+  const weak = (nav.deviceMemory ?? 8) <= 3 || (nav.hardwareConcurrency ?? 8) <= 4;
+  return weak || nav.connection?.saveData === true || lowBattery ? "calm" : "full";
+}
+
 function apply() {
   const on = motionOn();
   document.documentElement.dataset.motion = on ? "on" : "off";
+  document.documentElement.dataset.motionLevel = motionLevel();
   listeners.forEach((l) => l());
 }
 
@@ -40,6 +54,13 @@ export function setMotion(on: boolean) {
 /** Call once, before the first screen is drawn. */
 export function startMotion() {
   apply();
+  type Battery = EventTarget & { level: number; charging: boolean };
+  void (navigator as Navigator & { getBattery?: () => Promise<Battery> }).getBattery?.().then((b) => {
+    const check = () => { lowBattery = b.level <= 0.2 && !b.charging; apply(); };
+    b.addEventListener("levelchange", check);
+    b.addEventListener("chargingchange", check);
+    check();
+  }).catch(() => undefined);
   window.matchMedia(DEVICE).addEventListener("change", apply);
 }
 

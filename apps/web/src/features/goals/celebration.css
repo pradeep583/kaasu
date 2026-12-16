@@ -11,3 +11,4 @@
 @keyframes celebrate-in { from { opacity: 0; } }
 @keyframes celebrate-out { to { opacity: 0; } }
 .celebrate .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.celebrate-note { margin: 4px 0 0; font-size: 0.95rem; color: var(--ink-2); animation: celebrate-in 0.5s ease 0.9s backwards; }

@@ -1,10 +1,12 @@
 import { Router } from "express";
 import bcrypt from "bcryptjs";
 import rateLimit from "express-rate-limit";
-import { DEFAULT_CATEGORIES, loginSchema, passwordChangeSchema, passwordResetSchema, recoveryCodeSchema, registerSchema } from "@fin/shared";
+import { DEFAULT_CATEGORIES, loginSchema, otpRequestSchema, otpResetSchema, otpVerifySchema, passwordChangeSchema, passwordResetSchema, recoveryCodeSchema, registerSchema } from "@fin/shared";
 import { prisma } from "../db/prisma";
 import { COOKIE, HttpError, parseBody, requireAuth, signSession, uid, wantsToken, wrap } from "../middleware/common";
 import { config } from "../config";
+import { checkCode, sendCode } from "../services/otp";
+import { mailConfigured } from "../services/mailer";
 
 export const authRouter = Router();
 
@@ -107,6 +109,70 @@ authRouter.post(
   }),
 );
 
+// ---------- Email codes ----------
+// Tighter than the general limit: each request can send an email.
+const otpLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: true, legacyHeaders: false, message: { error: "Too many tries. Wait a few minutes." } });
+
+/** Always answers the same, whether or not the email has an account, so it can't be used to find who is registered. */
+authRouter.post(
+  "/otp/request",
+  otpLimiter,
+  wrap(async (req, res) => {
+    const b = parseBody(otpRequestSchema, req.body);
+    if (!mailConfigured() && config.isProd) throw new HttpError(503, "Email isn't set up on this server");
+    const email = b.email.toLowerCase();
+    if (!(await prisma.user.findUnique({ where: { email } }))) return void res.json({ ok: true });
+    await sendCode(email, "reset").catch((e) => { console.error("email code not sent:", (e as Error).message); });
+    res.json({ ok: true });
+  }),
+);
+
+/** Email a code to the signed-in account's own address, to confirm it is theirs. */
+authRouter.post(
+  "/otp/send-verify",
+  otpLimiter,
+  requireAuth,
+  wrap(async (req, res) => {
+    if (!mailConfigured() && config.isProd) throw new HttpError(503, "Email isn't set up on this server");
+    const user = await prisma.user.findUnique({ where: { id: uid(req) } });
+    if (!user) throw new HttpError(401, "Not signed in");
+    if (!(await sendCode(user.email, "verify").catch((e) => { console.error("email code not sent:", (e as Error).message); return true; }))) {
+      throw new HttpError(429, "Too many codes asked for. Try again in an hour.");
+    }
+    res.json({ ok: true });
+  }),
+);
+
+authRouter.post(
+  "/otp/reset",
+  otpLimiter,
+  wrap(async (req, res) => {
+    const b = parseBody(otpResetSchema, req.body);
+    const email = b.email.toLowerCase();
+    const user = await prisma.user.findUnique({ where: { email } });
+    if (!(await checkCode(email, "reset", b.code)) || !user) throw new HttpError(400, "That code is wrong or has expired");
+    // Receiving the code proves the inbox is theirs; any old recovery code stops working too.
+    await prisma.user.update({ where: { id: user.id }, data: { passwordHash: await bcrypt.hash(b.newPassword, 12), recoveryHash: null, emailVerifiedAt: user.emailVerifiedAt ?? new Date() } });
+    const session = signSession(user.id);
+    res.cookie(COOKIE, session, cookieOpts);
+    res.json({ id: user.id, email: user.email, name: user.name, ...(wantsToken(req) ? { token: session } : {}) });
+  }),
+);
+
+authRouter.post(
+  "/otp/verify",
+  otpLimiter,
+  requireAuth,
+  wrap(async (req, res) => {
+    const b = parseBody(otpVerifySchema, req.body);
+    const user = await prisma.user.findUnique({ where: { id: uid(req) } });
+    if (!user) throw new HttpError(401, "Not signed in");
+    if (!(await checkCode(user.email, "verify", b.code))) throw new HttpError(400, "That code is wrong or has expired");
+    await prisma.user.update({ where: { id: user.id }, data: { emailVerifiedAt: new Date() } });
+    res.json({ ok: true });
+  }),
+);
+
 authRouter.post("/logout", (_req, res) => {
   res.clearCookie(COOKIE);
   res.json({ ok: true });
@@ -118,7 +184,7 @@ authRouter.get(
   wrap(async (req, res) => {
     const user = await prisma.user.findUnique({ where: { id: uid(req) } });
     if (!user) throw new HttpError(401, "Not signed in");
-    res.json({ id: user.id, email: user.email, name: user.name, hasRecoveryCode: Boolean(user.recoveryHash) });
+    res.json({ id: user.id, email: user.email, name: user.name, hasRecoveryCode: Boolean(user.recoveryHash), emailVerified: Boolean(user.emailVerifiedAt) });
   }),
 );
 

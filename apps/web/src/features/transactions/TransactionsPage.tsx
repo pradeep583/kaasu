@@ -365,7 +365,7 @@ export function TransactionsPage() {
         {sheet && accounts.data && accounts.data.length > 0 && (
           <TransactionForm
             key={sheet.txn?.id ?? "new"} txn={sheet.txn} accounts={accounts.data} categories={cats}
-            onSaved={(m) => { if (!sheet.txn) dropCoin(); setSheet(null); hapticSuccess(); toast({ message: m }); void list.reload(); void repeating.reload(); void tags.reload(); }}
+            onSaved={(m, paise) => { if (!sheet.txn) dropCoin(paise); setSheet(null); hapticSuccess(); toast({ message: m }); void list.reload(); void repeating.reload(); void tags.reload(); }}
             onDeleted={deleted}
           />
         )}

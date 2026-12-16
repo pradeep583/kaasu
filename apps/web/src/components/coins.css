@@ -37,3 +37,5 @@
   75% { opacity: 1; transform: translateY(0) rotateY(360deg) scale(1); }
   100% { opacity: 0; transform: translateY(30px) rotateY(360deg) scale(0.7); }
 }
+.coin-saved[data-size="small"] .coin-face { width: 60px; height: 60px; font-size: 1.8rem; animation-duration: 0.8s; }
+.coin-saved[data-size="big"] .coin-face { width: 120px; height: 120px; font-size: 3.6rem; animation-duration: 1.5s; box-shadow: inset 0 0 0 6px #ffd45c, 0 0 0 3px #b98200, 0 0 0 14px rgba(245, 179, 1, 0.22); }

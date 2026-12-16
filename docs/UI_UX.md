@@ -21,5 +21,7 @@ Keep these in mind for any screen change. They exist so the app stays calm, fast
 - No infinite decorative animation; respect the motion setting and `prefers-reduced-motion`.
 - Soft tinted fills and no heavy shadows on inputs and pickers. See [SMOOTHNESS.md](SMOOTHNESS.md).
 
+- Motion adapts: calm on weak devices, answers the data (coin size, breathing budget bars, goal finish note).
+
 ## Components to reuse
 `Popup`, `OptionSheet`, `Select`, `CategoryPicker`, `DateField`, `MoneyInput` and `AmountField`, `Dialog` (`askConfirm`), `BottomSheet`, `Toast` (`useToast`), `SourceBadge`, `AccountPick`.

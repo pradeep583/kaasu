@@ -62,6 +62,11 @@ export const passwordChangeSchema = z.object({ currentPassword: z.string().min(1
 export const recoveryCodeSchema = z.object({ password: z.string().min(1, "Enter your password") });
 /** Forgotten password: the recovery code the person saved earlier stands in for the old password. */
 export const passwordResetSchema = z.object({ email: z.string().email(), code: z.string().min(1, "Enter your recovery code").max(60), newPassword });
+/** Ask for a password-reset code by email. (Verifying the signed-in account's email needs no body.) */
+export const otpRequestSchema = z.object({ email: z.string().email() });
+const otpCode = z.string().trim().regex(/^\d{6}$/, "Enter the 6-digit code");
+export const otpResetSchema = z.object({ email: z.string().email(), code: otpCode, newPassword });
+export const otpVerifySchema = z.object({ code: otpCode });
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 

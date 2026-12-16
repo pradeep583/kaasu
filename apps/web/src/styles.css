@@ -79,7 +79,7 @@ label { display: flex; flex-direction: column; gap: 4px; font-size: 0.88rem; col
 label.check { flex-direction: row; align-items: center; gap: 8px; }
 input, select { font: inherit; color: var(--ink); padding: 8px 10px; border: 1px solid var(--rule); border-radius: var(--r-sm); background: var(--sheet); min-width: 0; touch-action: manipulation; }
 input.amount { width: 112px; text-align: right; }
-button, .btn { font: 500 0.95rem var(--font-body); padding: 8px 14px; border-radius: var(--r-sm); border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; touch-action: manipulation; transition: transform 0.15s var(--ease); }
+button, .btn { font: 500 0.95rem var(--font-body); padding: 8px 14px; border-radius: var(--r-sm); border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; touch-action: manipulation; transition: transform 0.2s var(--ease); }
 @media (hover: hover) {
   input:hover, select:hover { border-color: var(--ink-2); }
   button:hover, .btn:hover { border-color: var(--ink-2); }

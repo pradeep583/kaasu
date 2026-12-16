@@ -27,3 +27,10 @@
 /* Popups spring up like a pane being set down. */
 :root[data-fx="on"][data-motion="on"] .pop-panel { animation: glass-rise 0.46s cubic-bezier(0.28, 1.25, 0.4, 1); }
 @keyframes glass-rise { from { opacity: 0; transform: translateY(44px) scale(0.93); } }
+
+/* ---------- Adaptive: movement that answers the data, and eases off on weaker devices ---------- */
+:root[data-motion="on"] .ink > i { transform-origin: left; animation: meter-in 0.5s var(--ease); }
+:root[data-motion="on"]:not([data-motion-level="calm"]) .ink > i.warn { animation: meter-in 0.5s var(--ease), breathe 2.8s ease-in-out 0.6s infinite; }
+@keyframes breathe { 50% { opacity: 0.65; } }
+:root[data-motion-level="calm"] :is(.statement, .summary)::before { animation: none !important; display: none; }
+:root[data-motion-level="calm"] .coins .coin, :root[data-motion-level="calm"] .coins .coin-face { animation-iteration-count: 2; }
