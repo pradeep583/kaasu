@@ -29,7 +29,7 @@ export function TransactionForm({
   txn: Transaction | null;
   accounts: Account[];
   categories: Category[];
-  onSaved: (message: string) => void;
+  onSaved: (message: string, amountPaise?: number) => void;
   onDeleted: (deleted: Transaction) => void;
 }) {
   const [touch] = useState(() => window.matchMedia("(pointer: coarse), (hover: none)").matches);
@@ -136,7 +136,7 @@ export function TransactionForm({
       } else {
         await api("/transactions", { method: "POST", body: parsed.data });
         localStorage.setItem(LAST_ACCOUNT, accountId);
-        onSaved(repeat ? `Added. It will repeat ${repeat === "QUARTERLY" || repeat === "HALF_YEARLY" ? "every " : ""}${CADENCE_LABELS[repeat].toLowerCase()}.` : "Transaction added");
+        onSaved(repeat ? `Added. It will repeat ${repeat === "QUARTERLY" || repeat === "HALF_YEARLY" ? "every " : ""}${CADENCE_LABELS[repeat].toLowerCase()}.` : "Transaction added", paise ?? undefined);
       }
     } catch (err) {
       setErrors({ form: (err as Error).message });

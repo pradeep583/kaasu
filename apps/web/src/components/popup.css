@@ -1,6 +1,6 @@
 .pop-layer { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 16px; }
 .pop-scrim { position: absolute; inset: 0; background: rgba(8, 12, 28, 0.55); animation: pop-fade 0.2s ease-out; }
-.pop-panel { position: relative; display: flex; flex-direction: column; gap: 10px; width: min(420px, 100%); max-height: 82dvh; padding: 14px 14px 16px; background: var(--paper); color: var(--ink); border: 1px solid var(--rule); border-radius: 28px; box-shadow: 0 24px 60px -20px rgba(8, 12, 28, 0.55); outline: none; animation: pop-rise 0.32s cubic-bezier(0.32, 0.72, 0, 1); }
+.pop-panel { position: relative; display: flex; flex-direction: column; gap: 10px; width: min(420px, 100%); max-height: 82dvh; padding: 14px 14px 16px; background: var(--paper); color: var(--ink); border: 1px solid var(--rule); border-radius: 28px; box-shadow: 0 24px 60px -20px rgba(8, 12, 28, 0.55); outline: none; animation: pop-rise 0.4s cubic-bezier(0.32, 0.72, 0, 1); }
 .pop-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 0 0 8px; }
 .pop-head h2 { margin: 0; font-size: 1.15rem; }
 :root[data-theme] .pop-layer button.pop-x { width: 44px; height: 44px; min-height: 44px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; box-shadow: none; color: var(--ink); }

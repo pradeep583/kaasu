@@ -246,3 +246,8 @@ With `motion`, wrap the app:
 9. Glass effects last.
 
 Test on a real mid-range phone, not only on a computer. Some of the newer effects here (the `scale` property needs Chrome 104 or later, `:has` needs 105) do nothing on older Android WebViews, which is fine as long as nothing depends on them.
+
+## Adaptive motion
+- Timings are gentle, not slow: about 0.2s for taps, 0.3s for page and sheet changes. Only `transform` and `opacity` move.
+- `data-motion-level="calm"` is set on the page for weak phones (few CPU cores or little memory), Data Saver, or a low battery that isn't charging. Calm mode drops the endless shimmer and pulsing; screens are otherwise the same. The person's own motion on/off switch always wins.
+- Motion answers the data: the save coin is small for a chai and big for rent, budget bars breathe gently when near their limit, and a reached goal says how early or late it was.

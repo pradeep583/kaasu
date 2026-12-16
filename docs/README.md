@@ -4,6 +4,7 @@
 - [UI_UX.md](UI_UX.md): design rules to follow when changing any screen
 - [SMOOTHNESS.md](SMOOTHNESS.md): how animations and transitions are kept smooth
 - [TECHNICAL_GUIDE.md](TECHNICAL_GUIDE.md): architecture, decisions and trade-offs
+- [SECURITY.md](SECURITY.md): email codes, passwords, app lock
 - [TESTING.md](TESTING.md): how to test
 
 **Apps**

@@ -27,7 +27,7 @@ function GoalCard({ goal, onOpen }: { goal: GoalView; onOpen: (o: Open) => void 
         </div>
       </div>
       {goal.pct >= 100
-        ? <GoalReached goalId={goal.id} name={goal.name} savedPaise={goal.savedPaise} />
+        ? <GoalReached goalId={goal.id} name={goal.name} savedPaise={goal.savedPaise} deadline={goal.deadline} />
         : <p className={goal.status === "behind" || goal.status === "overdue" ? "" : "muted"}>{goalAdvice(goal)}</p>}
       <div className="goal-actions">
         <button className="primary" onClick={() => onOpen({ type: "money", goal })}><Plus size={15} aria-hidden />Add money</button>

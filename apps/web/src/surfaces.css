@@ -73,7 +73,7 @@ button, .btn {
   position: relative; overflow: hidden; isolation: isolate;
   background: var(--glass-thick); border: 1px solid var(--glass-line); border-radius: var(--r-btn);
   box-shadow: var(--btn-shadow); /* no blur on buttons: dozens of tiny blur layers cost far more than they show */
-  transition: transform 0.15s var(--ease);
+  transition: transform 0.2s var(--ease);
 }
 button::after, .btn::after {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
@@ -110,7 +110,7 @@ kbd { border-radius: 6px; background: var(--glass-thick); border-color: var(--gl
 .search-field input { width: 100%; padding-left: 36px; border-radius: var(--r-btn); }
 
 /* ---------- Navigation ---------- */
-.nav-item { border-radius: var(--r-sm); transition: transform 0.15s var(--ease); }
+.nav-item { border-radius: var(--r-sm); transition: transform 0.2s var(--ease); }
 .nav-item svg { transition: transform 0.2s var(--ease); }
 @media (hover: hover) {
   .nav-item:hover { background: color-mix(in srgb, var(--bank) 9%, transparent); }

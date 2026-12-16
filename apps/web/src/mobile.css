@@ -170,7 +170,7 @@ button::after, .btn::after { display: none; }
 @media (max-width: 760px) {
   .rail nav .nav-item.tuck { display: none; }
   .rail nav .nav-add { display: grid; place-items: start center; flex: 1; min-width: 0; height: 72px; text-decoration: none; }
-  .nav-add i { display: grid; place-items: center; width: 60px; height: 60px; margin-top: -20px; border-radius: 50%; background: var(--primary-bg); color: var(--on-bank); border: 4px solid var(--sheet); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24); transition: transform 0.15s var(--ease); }
+  .nav-add i { display: grid; place-items: center; width: 60px; height: 60px; margin-top: -20px; border-radius: 50%; background: var(--primary-bg); color: var(--on-bank); border: 4px solid var(--sheet); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24); transition: transform 0.2s var(--ease); }
   [data-theme="kaasu"] .nav-add i { background: #f5b301; color: #141414; }
   .nav-add:active i { transform: scale(0.9); }
   .rail { transition: transform 0.25s var(--ease); }
@@ -186,12 +186,12 @@ button::after, .btn::after { display: none; }
 .summary-stats dd { white-space: nowrap; overflow-wrap: normal; font-size: clamp(0.82rem, 3.7vw, 1.1rem); }
 
 /* ---------- Small movements: each one answers something you did ---------- */
-.summary-meter i { transform-origin: left; animation: meter-in 0.3s var(--ease); }
+.summary-meter i { transform-origin: left; animation: meter-in 0.5s var(--ease); }
 @keyframes meter-in { from { transform: scaleX(0); } }
 .cal-grid { animation: soft-in 0.2s ease-out; }
 @keyframes soft-in { from { opacity: 0; } }
 /* Things you tap give a little under your finger. */
-.quick i, .more-grid a i, .cal-num, .txn-main { transition: transform 0.15s var(--ease); }
+.quick i, .more-grid a i, .cal-num, .txn-main { transition: transform 0.2s var(--ease); }
 .more-grid a:active i { transform: scale(0.92); }
 button.cal-day:active .cal-num { transform: scale(1.25); }
 .txn-main:active:not(:disabled) { transform: scale(0.98); }
@@ -220,8 +220,8 @@ button.cal-day:active .cal-num { transform: scale(1.25); }
 @media (max-width: 760px) {
   .main { overflow-x: clip; }
   /* Pages arrive from the side you're heading to. */
-  .page.nav-fwd { animation: page-from-right 0.22s cubic-bezier(0.2, 0, 0, 1); }
-  .page.nav-back { animation: page-from-left 0.22s cubic-bezier(0.2, 0, 0, 1); }
+  .page.nav-fwd { animation: page-from-right 0.3s cubic-bezier(0.2, 0, 0, 1); }
+  .page.nav-back { animation: page-from-left 0.3s cubic-bezier(0.2, 0, 0, 1); }
   .tab-panel, .cal-grid { animation: panel-fade 0.2s ease-out; }
   /* Dropdowns rise from the bottom of the screen. */
   .picker-pop.select-pop { animation: panel-up 0.22s cubic-bezier(0.2, 0, 0, 1); }
@@ -280,7 +280,7 @@ button.cal-day:active .cal-num { transform: scale(1.25); }
   /* A new page glides in from the side you're heading to, top first. */
   .page.nav-fwd { --enter-x: 32px; animation: none; }
   .page.nav-back { --enter-x: -32px; animation: none; }
-  .page.nav-fwd > *, .page.nav-back > * { animation: page-enter 0.38s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+  .page.nav-fwd > *, .page.nav-back > * { animation: page-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
   .page > :nth-child(2) { animation-delay: 0.045s !important; }
   .page > :nth-child(3) { animation-delay: 0.09s !important; }
   .page > :nth-child(n + 4) { animation-delay: 0.135s !important; }

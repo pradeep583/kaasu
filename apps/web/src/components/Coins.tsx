@@ -36,11 +36,14 @@ export function CoinLoader({ label }: { label: string }) {
 }
 
 /** A coin in the middle of the screen: something was saved. With motion off it only fades. It never blocks a tap. */
-export function dropCoin() {
+export function dropCoin(amountPaise?: number) {
+  // A chai is a small coin; a rent payment is a big one.
+  const size = amountPaise === undefined ? "mid" : Math.abs(amountPaise) < 50_000 ? "small" : Math.abs(amountPaise) >= 1_000_000 ? "big" : "mid";
   const el = document.createElement("div");
   el.className = "coin-saved";
+  el.dataset.size = size;
   el.setAttribute("aria-hidden", "true");
   el.innerHTML = '<b class="coin-face">₹</b>';
   document.body.appendChild(el);
-  window.setTimeout(() => el.remove(), 1100);
+  window.setTimeout(() => el.remove(), size === "big" ? 1500 : 1100);
 }

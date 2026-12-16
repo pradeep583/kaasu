@@ -31,6 +31,7 @@ Import-first personal finance for India (₹): transactions, budgets, subscripti
 - Transactions with search (including notes and tags), filters (category, tag, dates, amount), notes and tags, Undo on delete, PDF statement download.
 - Loans, goals and subscriptions record their money as transactions that remember their source, so Home, Budgets, Reports and the PDF all agree. Money moved into a goal is not counted as spending.
 - Budgets with category and overall limits, alerts, reminders.
+- Password reset by a 6-digit emailed code on the web (see [docs/SECURITY.md](docs/SECURITY.md)); the phone app uses its recovery code.
 - App lock with PIN and fingerprint; the eye icon hides amounts and asks for the fingerprint or PIN to show them again.
 - Own date pickers, option sheets, calculator and dialogs instead of the browser's; optional glass effects and motion settings.
 

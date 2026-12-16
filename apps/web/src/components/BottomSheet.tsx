@@ -75,7 +75,7 @@ export function BottomSheet({ open, onClose, title, children, full = false }: { 
   const shown = { opacity: 1, transform: wide ? "translate(0%, 0px)" : full ? "translate(0%, 0px)" : "translate(0%, 0%)" };
   const draggable = !wide && !reduce && !full;
   const slide = reduce ? { duration: 0.12 } : { type: "tween" as const, duration: 0.36, ease: [0.32, 0.72, 0, 1] as [number, number, number, number] };
-  const leave = { ...enter, transition: reduce ? slide : { ...slide, duration: 0.26 } };
+  const leave = { ...enter, transition: reduce ? slide : { ...slide, duration: 0.3 } };
 
   return createPortal(
     <AnimatePresence>
